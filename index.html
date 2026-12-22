@@ -245,6 +245,8 @@
     border:1px solid var(--line);background:var(--card);border-radius:999px;
     padding:8px 17px;font-size:.93rem;font-weight:600;color:var(--ink-2);
   }
+  button.chip{font:inherit;font-size:.93rem;cursor:pointer}
+  button.chip:hover{border-color:var(--bronze);color:var(--bronze-strong)}
 
   /* services */
   .services{background:var(--paper-2);border-block:1px solid var(--line)}
@@ -360,12 +362,12 @@
 
   /* lightbox */
   .lightbox{
-    position:fixed;inset:0;z-index:80;background:rgba(15,9,4,.93);
+    position:fixed;inset:0;z-index:80;background:rgba(15,9,4,.97);
     display:none;place-items:center;padding:22px;
   }
   .lightbox.open{display:grid}
   .lightbox figure{margin:0;max-width:min(960px,100%)}
-  .lightbox img{width:100%;max-height:74vh;object-fit:contain;border-radius:18px}
+  .lightbox img{width:100%;max-height:64vh;object-fit:contain;border-radius:18px}
   .lightbox figcaption{color:#f0e4cf;text-align:center;margin-top:18px;font-family:"Spectral",serif;font-size:1.25rem}
   .lightbox figcaption small{display:block;color:#bfae94;font-family:"Manrope",sans-serif;font-size:.85rem;margin-top:4px}
   .lb-btn{
@@ -377,10 +379,25 @@
   .lightbox .close{top:18px;right:18px}
   .lightbox .prev{left:18px;top:50%;transform:translateY(-50%)}
   .lightbox .next{right:18px;top:50%;transform:translateY(-50%)}
+  .lb-btn[hidden]{display:none}
+  .lb-counter{color:#d8ab6d;font-weight:700}
+  .lb-thumbs{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;
+    position:relative;max-height:122px;overflow-y:auto;padding:2px;
+  }
+  .lb-thumbs[hidden]{display:none}
+  .lb-thumbs button{
+    width:74px;height:54px;padding:0;border:2px solid transparent;border-radius:10px;
+    overflow:hidden;background:none;cursor:pointer;opacity:.65;
+  }
+  .lb-thumbs button img{width:100%;height:100%;object-fit:cover;border-radius:0;max-height:none}
+  .lb-thumbs button:hover{opacity:1}
+  .lb-thumbs button.active{border-color:#d8ab6d;opacity:1}
   @media (max-width:640px){
     .lightbox .prev{left:10px}
     .lightbox .next{right:10px}
     .lb-btn{width:46px;height:46px}
+    .lb-thumbs button{width:60px;height:44px}
   }
 
   .reveal.in{animation:rise .55s ease both}
@@ -451,55 +468,55 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Realizace podle <em>místností a účelu</em></h2>
-        <p>Každá fotografie je skutečná zakázka. Klepnutím si ji zvětšíte a můžete listovat dál – uvidíte, co všechno může v dílně vzniknout.</p>
+        <p>Každá fotografie je skutečná zakázka. Klepnutím na kategorii otevřete její galerii a listovat budete jen mezi fotkami z této kategorie.</p>
       </div>
 
       <div class="cards">
-        <button class="card span7 reveal" data-title="Kuchyně" data-img="assets/kuchyne.jpg">
+        <button class="card span7 reveal" data-title="Kuchyně" data-gallery="kuchyne" data-img="assets/kuchyne.jpg">
           <span class="card-media"><img src="assets/kuchyne.jpg" alt="Kuchyně na míru s dřevěnými dvířky a ostrůvkem" style="object-position:50% 62%" loading="lazy" /></span>
           <span class="card-body"><strong>Kuchyně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Linky, ostrůvky a úložné prostory navržené přesně podle vašeho půdorysu a způsobu vaření.</span></span>
         </button>
-        <button class="card span5 reveal" data-title="Ložnice a vestavěné skříně" data-img="assets/loznice.jpg">
+        <button class="card span5 reveal" data-title="Ložnice a vestavěné skříně" data-gallery="loznice" data-img="assets/loznice.jpg">
           <span class="card-media"><img src="assets/loznice.jpg" alt="Vestavěná skříň v ložnici" loading="lazy" /></span>
           <span class="card-body"><strong>Ložnice a skříně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Vestavěné skříně od podlahy po strop, které využijí každý centimetr stěny.</span></span>
         </button>
-        <button class="card reveal" data-title="Dětské pokoje" data-img="assets/detsky-pokoj.jpg">
+        <button class="card reveal" data-title="Dětské pokoje" data-gallery="detsky-pokoj" data-img="assets/detsky-pokoj.jpg">
           <span class="card-media"><img src="assets/detsky-pokoj.jpg" alt="Dětský pokoj s postelí a vestavěným nábytkem" loading="lazy" /></span>
           <span class="card-body"><strong>Dětské pokoje <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Postele, pracovní stoly a úložný nábytek, který poroste spolu s dítětem.</span></span>
         </button>
-        <button class="card reveal" data-title="Předsíně a botníky" data-img="assets/predsin.jpg">
+        <button class="card reveal" data-title="Předsíně a botníky" data-gallery="predsin" data-img="assets/predsin.jpg">
           <span class="card-media"><img src="assets/predsin.jpg" alt="Předsíň s vestavěnými skříněmi" loading="lazy" /></span>
           <span class="card-body"><strong>Předsíně a botníky <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Pořádek hned za vstupními dveřmi – boty, kabáty i drobnosti mají své místo.</span></span>
         </button>
-        <button class="card reveal" data-title="Obývací pokoje" data-img="assets/obyvak.jpg">
+        <button class="card reveal" data-title="Obývací pokoje" data-gallery="obyvak" data-img="assets/obyvak.jpg">
           <span class="card-media"><img src="assets/obyvak.jpg" alt="Obývací pokoj s policemi na míru" loading="lazy" /></span>
           <span class="card-body"><strong>Obývací pokoje <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Police, knihovny a nábytek, který obývacímu pokoji dá řád i charakter.</span></span>
         </button>
-        <button class="card span5 reveal" data-title="Koupelny" data-img="assets/koupelna.jpg">
+        <button class="card span5 reveal" data-title="Koupelny" data-gallery="koupelna" data-img="assets/koupelna.jpg">
           <span class="card-media"><img src="assets/koupelna.jpg" alt="Koupelnová skříňka ze dřeva" loading="lazy" /></span>
           <span class="card-body"><strong>Koupelny <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Skříňky pod umyvadlo a úložné sestavy do vlhkého prostředí koupelny.</span></span>
         </button>
-        <button class="card span7 reveal" data-title="Schodiště" data-img="assets/schodiste.jpg">
+        <button class="card span7 reveal" data-title="Schodiště" data-gallery="schodiste" data-img="assets/schodiste.jpg">
           <span class="card-media"><img src="assets/schodiste.jpg" alt="Dřevěné schodiště pohledem shora" loading="lazy" /></span>
           <span class="card-body"><strong>Schodiště <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Dřevěná schodiště na míru – bezpečná, pohodlná a sladěná se zbytkem interiéru.</span></span>
         </button>
-        <button class="card reveal" data-title="Recepce" data-img="assets/recepce.jpg">
+        <button class="card reveal" data-title="Recepce" data-gallery="recepce" data-img="assets/recepce.jpg">
           <span class="card-media"><img src="assets/recepce.jpg" alt="Recepční pult" loading="lazy" /></span>
           <span class="card-body"><strong>Recepce <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Recepční pulty a vybavení provozoven, které dělají dobrý první dojem.</span></span>
         </button>
-        <button class="card reveal" data-title="Kanceláře" data-img="assets/kancelare.jpg">
+        <button class="card reveal" data-title="Kanceláře" data-gallery="kancelare" data-img="assets/kancelare.jpg">
           <span class="card-media"><img src="assets/kancelare.jpg" alt="Kancelář s vestavěnými skříněmi" loading="lazy" /></span>
           <span class="card-body"><strong>Kanceláře <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Pracovní stoly a úložné sestavy pro klidnou a přehlednou práci.</span></span>
         </button>
-        <button class="card reveal" data-title="Tiny house" data-img="assets/tiny-house.jpg">
+        <button class="card reveal" data-title="Tiny house" data-gallery="tiny-house" data-img="assets/tiny-house.jpg">
           <span class="card-media"><img src="assets/tiny-house.jpg" alt="Tiny house na zahradě" loading="lazy" /></span>
           <span class="card-body"><strong>Tiny house <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Vybavení a úpravy malých domů, kde se počítá každý centimetr.</span></span>
         </button>
-        <button class="card span7 reveal" data-title="Úschovny" data-img="assets/uschovny.jpg">
+        <button class="card span7 reveal" data-title="Úschovny" data-gallery="uschovny" data-img="assets/uschovny.jpg">
           <span class="card-media"><img src="assets/uschovny.jpg" alt="Řada úschovných skříněk" loading="lazy" /></span>
           <span class="card-body"><strong>Úschovny <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Šatní skříňky a úschovné boxy pro školy, sportoviště i provozovny.</span></span>
         </button>
-        <button class="card span5 reveal" data-title="Sponzoring" data-img="assets/sponzoring.jpg">
+        <button class="card span5 reveal" data-title="Sponzoring" data-gallery="sponzoring" data-img="assets/sponzoring.jpg">
           <span class="card-media"><img src="assets/sponzoring.jpg" alt="Sponzorovaný sportovní tým" loading="lazy" /></span>
           <span class="card-body"><strong>Sponzoring <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Podpora místního sportu – protože dobrá práce má vracet i okolí.</span></span>
         </button>
@@ -509,8 +526,8 @@
         <span class="also-label">Dále vyrábím:</span>
         <span class="chip">Pergoly</span>
         <span class="chip">Lavice</span>
-        <span class="chip">Dřevěné dekorace</span>
-        <span class="chip">Skříně a solitéry</span>
+        <button type="button" class="chip" data-title="Dřevěné dekorace" data-gallery="doplnky" aria-label="Otevřít galerii: Dřevěné dekorace">Dřevěné dekorace</button>
+        <button type="button" class="chip" data-title="Skříně a solitéry" data-gallery="skrine" aria-label="Otevřít galerii: Skříně a solitéry">Skříně a solitéry</button>
       </div>
     </div>
   </section>
@@ -625,7 +642,8 @@
   <button class="lb-btn next" id="lightboxNext" aria-label="Další fotografie">›</button>
   <figure>
     <img id="lightboxImg" src="assets/kuchyne.jpg" alt="" />
-    <figcaption><span id="lightboxTitle"></span><small>Skutečná realizace – Truhlářství Václav Kozel</small></figcaption>
+    <figcaption><span id="lightboxTitle"></span><small><span class="lb-counter" id="lightboxCounter"></span> · Skutečná realizace – Truhlářství Václav Kozel</small></figcaption>
+    <div class="lb-thumbs" id="lightboxThumbs" hidden></div>
   </figure>
 </div>
 
@@ -646,46 +664,335 @@
     }
   });
 
-  // lightbox gallery with prev/next
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  // Galerie podle kategorií: po kliknutí na kategorii se listuje
+  // jen mezi fotkami této kategorie. Fotky pocházejí ze starého webu
+  // (assets/galerie/, -t je náhled). Další fotka kategorie = další
+  // položka v příslušném seznamu.
+  var GALLERIES = {
+    'kuchyne': [
+      { src: 'assets/kuchyne.jpg', alt: 'Kuchyně na míru s dřevěnými dvířky a ostrůvkem' },
+      { src: 'assets/galerie/img-5730-1.jpg', thumb: 'assets/galerie/img-5730-1-t.jpg', alt: 'Kuchyně – realizace 2' },
+      { src: 'assets/galerie/img-4776-1.jpg', thumb: 'assets/galerie/img-4776-1-t.jpg', alt: 'Kuchyně – realizace 3' },
+      { src: 'assets/galerie/kuchyne-15.jpg', thumb: 'assets/galerie/kuchyne-15-t.jpg', alt: 'Kuchyně – realizace 4' },
+      { src: 'assets/galerie/kuchyne-17.jpg', thumb: 'assets/galerie/kuchyne-17-t.jpg', alt: 'Kuchyně – realizace 5' },
+      { src: 'assets/galerie/kuchyne-18.jpg', thumb: 'assets/galerie/kuchyne-18-t.jpg', alt: 'Kuchyně – realizace 6' },
+      { src: 'assets/galerie/kuchyne-16.jpg', thumb: 'assets/galerie/kuchyne-16-t.jpg', alt: 'Kuchyně – realizace 7' },
+      { src: 'assets/galerie/img-1947.jpg', thumb: 'assets/galerie/img-1947-t.jpg', alt: 'Kuchyně – realizace 8' },
+      { src: 'assets/galerie/img-1957.jpg', thumb: 'assets/galerie/img-1957-t.jpg', alt: 'Kuchyně – realizace 9' },
+      { src: 'assets/galerie/bavo2845-1.jpg', thumb: 'assets/galerie/bavo2845-1-t.jpg', alt: 'Kuchyně – realizace 10' },
+      { src: 'assets/galerie/djfi3581-1.jpg', thumb: 'assets/galerie/djfi3581-1-t.jpg', alt: 'Kuchyně – realizace 11' },
+      { src: 'assets/galerie/wwbc3505.jpg', thumb: 'assets/galerie/wwbc3505-t.jpg', alt: 'Kuchyně – realizace 12' },
+      { src: 'assets/galerie/nyzp7207.jpg', thumb: 'assets/galerie/nyzp7207-t.jpg', alt: 'Kuchyně – realizace 13' },
+      { src: 'assets/galerie/kuchyne-3.jpg', thumb: 'assets/galerie/kuchyne-3-t.jpg', alt: 'Kuchyně – realizace 14' },
+      { src: 'assets/galerie/kuchyne-1.jpg', thumb: 'assets/galerie/kuchyne-1-t.jpg', alt: 'Kuchyně – realizace 15' },
+      { src: 'assets/galerie/kuchyne-7.jpg', thumb: 'assets/galerie/kuchyne-7-t.jpg', alt: 'Kuchyně – realizace 16' },
+      { src: 'assets/galerie/kuchyne-2.jpg', thumb: 'assets/galerie/kuchyne-2-t.jpg', alt: 'Kuchyně – realizace 17' },
+      { src: 'assets/galerie/kuchyne-4.jpg', thumb: 'assets/galerie/kuchyne-4-t.jpg', alt: 'Kuchyně – realizace 18' },
+      { src: 'assets/galerie/kuchyne-5.jpg', thumb: 'assets/galerie/kuchyne-5-t.jpg', alt: 'Kuchyně – realizace 19' },
+      { src: 'assets/galerie/kuchyne-6.jpg', thumb: 'assets/galerie/kuchyne-6-t.jpg', alt: 'Kuchyně – realizace 20' },
+      { src: 'assets/galerie/img-2876-1.jpg', thumb: 'assets/galerie/img-2876-1-t.jpg', alt: 'Kuchyně – realizace 21' },
+      { src: 'assets/galerie/img-2881.jpg', thumb: 'assets/galerie/img-2881-t.jpg', alt: 'Kuchyně – realizace 22' },
+      { src: 'assets/galerie/img-2882.jpg', thumb: 'assets/galerie/img-2882-t.jpg', alt: 'Kuchyně – realizace 23' },
+      { src: 'assets/galerie/img-2883.jpg', thumb: 'assets/galerie/img-2883-t.jpg', alt: 'Kuchyně – realizace 24' },
+      { src: 'assets/galerie/kuchyne-11.jpg', thumb: 'assets/galerie/kuchyne-11-t.jpg', alt: 'Kuchyně – realizace 25' },
+      { src: 'assets/galerie/kuchyne-10.jpg', thumb: 'assets/galerie/kuchyne-10-t.jpg', alt: 'Kuchyně – realizace 26' },
+      { src: 'assets/galerie/kuchyne-8.jpg', thumb: 'assets/galerie/kuchyne-8-t.jpg', alt: 'Kuchyně – realizace 27' },
+      { src: 'assets/galerie/kuchyne-13.jpg', thumb: 'assets/galerie/kuchyne-13-t.jpg', alt: 'Kuchyně – realizace 28' },
+      { src: 'assets/galerie/kuchyne-9.jpg', thumb: 'assets/galerie/kuchyne-9-t.jpg', alt: 'Kuchyně – realizace 29' },
+      { src: 'assets/galerie/kuchyne-12.jpg', thumb: 'assets/galerie/kuchyne-12-t.jpg', alt: 'Kuchyně – realizace 30' },
+      { src: 'assets/galerie/kuchyne-14.jpg', thumb: 'assets/galerie/kuchyne-14-t.jpg', alt: 'Kuchyně – realizace 31' }
+    ],
+    'loznice': [
+      { src: 'assets/loznice.jpg', alt: 'Vestavěná skříň v ložnici' },
+      { src: 'assets/galerie/tufp6643.jpg', thumb: 'assets/galerie/tufp6643-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 2' },
+      { src: 'assets/galerie/img-6593-kopie.jpg', thumb: 'assets/galerie/img-6593-kopie-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 3' },
+      { src: 'assets/galerie/aoqp7698.jpg', thumb: 'assets/galerie/aoqp7698-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 4' },
+      { src: 'assets/galerie/iyzr9078.jpg', thumb: 'assets/galerie/iyzr9078-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 5' },
+      { src: 'assets/galerie/img-6547.jpg', thumb: 'assets/galerie/img-6547-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 6' },
+      { src: 'assets/galerie/img-6539.jpg', thumb: 'assets/galerie/img-6539-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 7' },
+      { src: 'assets/galerie/img-4642.jpg', thumb: 'assets/galerie/img-4642-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 8' },
+      { src: 'assets/galerie/img-4641.jpg', thumb: 'assets/galerie/img-4641-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 9' },
+      { src: 'assets/galerie/img-4636.jpg', thumb: 'assets/galerie/img-4636-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 10' },
+      { src: 'assets/galerie/gxhz8884.jpg', thumb: 'assets/galerie/gxhz8884-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 11' },
+      { src: 'assets/galerie/img-4668.jpg', thumb: 'assets/galerie/img-4668-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 12' },
+      { src: 'assets/galerie/bzod2740.jpg', thumb: 'assets/galerie/bzod2740-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 13' },
+      { src: 'assets/galerie/img-4653.jpg', thumb: 'assets/galerie/img-4653-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 14' },
+      { src: 'assets/galerie/img-4651.jpg', thumb: 'assets/galerie/img-4651-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 15' },
+      { src: 'assets/galerie/img-4650.jpg', thumb: 'assets/galerie/img-4650-t.jpg', alt: 'Ložnice a vestavěné skříně – realizace 16' }
+    ],
+    'detsky-pokoj': [
+      { src: 'assets/detsky-pokoj.jpg', alt: 'Dětský pokoj s postelí a vestavěným nábytkem' },
+      { src: 'assets/galerie/mrkw4560-1.jpg', thumb: 'assets/galerie/mrkw4560-1-t.jpg', alt: 'Dětské pokoje – realizace 2' },
+      { src: 'assets/galerie/qvxd1162-1.jpg', thumb: 'assets/galerie/qvxd1162-1-t.jpg', alt: 'Dětské pokoje – realizace 3' },
+      { src: 'assets/galerie/img-4576-1.jpg', thumb: 'assets/galerie/img-4576-1-t.jpg', alt: 'Dětské pokoje – realizace 4' },
+      { src: 'assets/galerie/img-9680-1.jpg', thumb: 'assets/galerie/img-9680-1-t.jpg', alt: 'Dětské pokoje – realizace 5' },
+      { src: 'assets/galerie/img-9679-1.jpg', thumb: 'assets/galerie/img-9679-1-t.jpg', alt: 'Dětské pokoje – realizace 6' },
+      { src: 'assets/galerie/img-9678-1.jpg', thumb: 'assets/galerie/img-9678-1-t.jpg', alt: 'Dětské pokoje – realizace 7' },
+      { src: 'assets/galerie/img-9677-1.jpg', thumb: 'assets/galerie/img-9677-1-t.jpg', alt: 'Dětské pokoje – realizace 8' },
+      { src: 'assets/galerie/img-9683-1.jpg', thumb: 'assets/galerie/img-9683-1-t.jpg', alt: 'Dětské pokoje – realizace 9' },
+      { src: 'assets/galerie/img-9681-1.jpg', thumb: 'assets/galerie/img-9681-1-t.jpg', alt: 'Dětské pokoje – realizace 10' },
+      { src: 'assets/galerie/img-9690-1.jpg', thumb: 'assets/galerie/img-9690-1-t.jpg', alt: 'Dětské pokoje – realizace 11' },
+      { src: 'assets/galerie/img-9688-1.jpg', thumb: 'assets/galerie/img-9688-1-t.jpg', alt: 'Dětské pokoje – realizace 12' },
+      { src: 'assets/galerie/img-9686-1.jpg', thumb: 'assets/galerie/img-9686-1-t.jpg', alt: 'Dětské pokoje – realizace 13' },
+      { src: 'assets/galerie/img-9684-1.jpg', thumb: 'assets/galerie/img-9684-1-t.jpg', alt: 'Dětské pokoje – realizace 14' }
+    ],
+    'predsin': [
+      { src: 'assets/predsin.jpg', alt: 'Předsíň s vestavěnými skříněmi' },
+      { src: 'assets/galerie/img-3104.jpg', thumb: 'assets/galerie/img-3104-t.jpg', alt: 'Předsíně a botníky – realizace 2' },
+      { src: 'assets/galerie/img-3106.jpg', thumb: 'assets/galerie/img-3106-t.jpg', alt: 'Předsíně a botníky – realizace 3' },
+      { src: 'assets/galerie/img-3109.jpg', thumb: 'assets/galerie/img-3109-t.jpg', alt: 'Předsíně a botníky – realizace 4' },
+      { src: 'assets/galerie/botnik-1.jpg', thumb: 'assets/galerie/botnik-1-t.jpg', alt: 'Předsíně a botníky – realizace 5' },
+      { src: 'assets/galerie/img-9867.jpg', thumb: 'assets/galerie/img-9867-t.jpg', alt: 'Předsíně a botníky – realizace 6' },
+      { src: 'assets/galerie/img-0020.jpg', thumb: 'assets/galerie/img-0020-t.jpg', alt: 'Předsíně a botníky – realizace 7' },
+      { src: 'assets/galerie/img-0019.jpg', thumb: 'assets/galerie/img-0019-t.jpg', alt: 'Předsíně a botníky – realizace 8' },
+      { src: 'assets/galerie/img-0018.jpg', thumb: 'assets/galerie/img-0018-t.jpg', alt: 'Předsíně a botníky – realizace 9' },
+      { src: 'assets/galerie/xxnk9202.jpg', thumb: 'assets/galerie/xxnk9202-t.jpg', alt: 'Předsíně a botníky – realizace 10' },
+      { src: 'assets/galerie/img-0017.jpg', thumb: 'assets/galerie/img-0017-t.jpg', alt: 'Předsíně a botníky – realizace 11' }
+    ],
+    'obyvak': [
+      { src: 'assets/obyvak.jpg', alt: 'Obývací pokoj s policemi na míru' },
+      { src: 'assets/galerie/img-1757.jpg', thumb: 'assets/galerie/img-1757-t.jpg', alt: 'Obývací pokoje – realizace 2' },
+      { src: 'assets/galerie/dhfw8563.jpg', thumb: 'assets/galerie/dhfw8563-t.jpg', alt: 'Obývací pokoje – realizace 3' },
+      { src: 'assets/galerie/img-5710.jpg', thumb: 'assets/galerie/img-5710-t.jpg', alt: 'Obývací pokoje – realizace 4' },
+      { src: 'assets/galerie/krwc4740.jpg', thumb: 'assets/galerie/krwc4740-t.jpg', alt: 'Obývací pokoje – realizace 5' }
+    ],
+    'koupelna': [
+      { src: 'assets/koupelna.jpg', alt: 'Koupelnová skříňka ze dřeva' },
+      { src: 'assets/galerie/obrazek-whatsapp-2024-12-30-v--20cfe1.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2024-12-30-v--20cfe1-t.jpg', alt: 'Koupelny – realizace 2' },
+      { src: 'assets/galerie/obrazek-whatsapp-2024-12-30-v--f616ba.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2024-12-30-v--f616ba-t.jpg', alt: 'Koupelny – realizace 3' },
+      { src: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--f9b392.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--f9b392-t.jpg', alt: 'Koupelny – realizace 4' },
+      { src: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--9eabbd.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--9eabbd-t.jpg', alt: 'Koupelny – realizace 5' },
+      { src: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--b4155b.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--b4155b-t.jpg', alt: 'Koupelny – realizace 6' },
+      { src: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--7fa6e0.jpg', thumb: 'assets/galerie/obrazek-whatsapp-2025-01-01-v--7fa6e0-t.jpg', alt: 'Koupelny – realizace 7' }
+    ],
+    'schodiste': [
+      { src: 'assets/schodiste.jpg', alt: 'Dřevěné schodiště pohledem shora' },
+      { src: 'assets/galerie/lghj2930.jpg', thumb: 'assets/galerie/lghj2930-t.jpg', alt: 'Schodiště – realizace 2' },
+      { src: 'assets/galerie/qhto2551.jpg', thumb: 'assets/galerie/qhto2551-t.jpg', alt: 'Schodiště – realizace 3' },
+      { src: 'assets/galerie/img-6874.jpg', thumb: 'assets/galerie/img-6874-t.jpg', alt: 'Schodiště – realizace 4' },
+      { src: 'assets/galerie/img-8656-kopie.jpg', thumb: 'assets/galerie/img-8656-kopie-t.jpg', alt: 'Schodiště – realizace 5' },
+      { src: 'assets/galerie/img-1578-1.jpg', thumb: 'assets/galerie/img-1578-1-t.jpg', alt: 'Schodiště – realizace 6' },
+      { src: 'assets/galerie/img-6833.jpg', thumb: 'assets/galerie/img-6833-t.jpg', alt: 'Schodiště – realizace 7' },
+      { src: 'assets/galerie/img-6749-kopie.jpg', thumb: 'assets/galerie/img-6749-kopie-t.jpg', alt: 'Schodiště – realizace 8' },
+      { src: 'assets/galerie/img-6897-kopie.jpg', thumb: 'assets/galerie/img-6897-kopie-t.jpg', alt: 'Schodiště – realizace 9' },
+      { src: 'assets/galerie/brki3160.jpg', thumb: 'assets/galerie/brki3160-t.jpg', alt: 'Schodiště – realizace 10' }
+    ],
+    'recepce': [
+      { src: 'assets/recepce.jpg', alt: 'Recepční pult' },
+      { src: 'assets/galerie/recepce-1.jpg', thumb: 'assets/galerie/recepce-1-t.jpg', alt: 'Recepce – realizace 2' },
+      { src: 'assets/galerie/recepce-3.jpg', thumb: 'assets/galerie/recepce-3-t.jpg', alt: 'Recepce – realizace 3' },
+      { src: 'assets/galerie/recepce-4.jpg', thumb: 'assets/galerie/recepce-4-t.jpg', alt: 'Recepce – realizace 4' },
+      { src: 'assets/galerie/recepce-6.jpg', thumb: 'assets/galerie/recepce-6-t.jpg', alt: 'Recepce – realizace 5' },
+      { src: 'assets/galerie/recepce-29.jpg', thumb: 'assets/galerie/recepce-29-t.jpg', alt: 'Recepce – realizace 6' },
+      { src: 'assets/galerie/recepce-7.jpg', thumb: 'assets/galerie/recepce-7-t.jpg', alt: 'Recepce – realizace 7' },
+      { src: 'assets/galerie/recepce-38.jpg', thumb: 'assets/galerie/recepce-38-t.jpg', alt: 'Recepce – realizace 8' },
+      { src: 'assets/galerie/recepce-44.jpg', thumb: 'assets/galerie/recepce-44-t.jpg', alt: 'Recepce – realizace 9' },
+      { src: 'assets/galerie/recepce-45.jpg', thumb: 'assets/galerie/recepce-45-t.jpg', alt: 'Recepce – realizace 10' },
+      { src: 'assets/galerie/recepce-11.jpg', thumb: 'assets/galerie/recepce-11-t.jpg', alt: 'Recepce – realizace 11' },
+      { src: 'assets/galerie/dlct5272-1.jpg', thumb: 'assets/galerie/dlct5272-1-t.jpg', alt: 'Recepce – realizace 12' },
+      { src: 'assets/galerie/xasd2385.jpg', thumb: 'assets/galerie/xasd2385-t.jpg', alt: 'Recepce – realizace 13' },
+      { src: 'assets/galerie/vuly2561.jpg', thumb: 'assets/galerie/vuly2561-t.jpg', alt: 'Recepce – realizace 14' },
+      { src: 'assets/galerie/rhwt9272.jpg', thumb: 'assets/galerie/rhwt9272-t.jpg', alt: 'Recepce – realizace 15' },
+      { src: 'assets/galerie/muik2196.jpg', thumb: 'assets/galerie/muik2196-t.jpg', alt: 'Recepce – realizace 16' },
+      { src: 'assets/galerie/mdwn4751.jpg', thumb: 'assets/galerie/mdwn4751-t.jpg', alt: 'Recepce – realizace 17' },
+      { src: 'assets/galerie/cdgb4835.jpg', thumb: 'assets/galerie/cdgb4835-t.jpg', alt: 'Recepce – realizace 18' },
+      { src: 'assets/galerie/globe5.jpg', thumb: 'assets/galerie/globe5-t.jpg', alt: 'Recepce – realizace 19' },
+      { src: 'assets/galerie/globe4.jpg', thumb: 'assets/galerie/globe4-t.jpg', alt: 'Recepce – realizace 20' }
+    ],
+    'kancelare': [
+      { src: 'assets/kancelare.jpg', alt: 'Kancelář s vestavěnými skříněmi' },
+      { src: 'assets/galerie/img-2130.jpg', thumb: 'assets/galerie/img-2130-t.jpg', alt: 'Kanceláře – realizace 2' },
+      { src: 'assets/galerie/img-2140.jpg', thumb: 'assets/galerie/img-2140-t.jpg', alt: 'Kanceláře – realizace 3' },
+      { src: 'assets/galerie/img-2138.jpg', thumb: 'assets/galerie/img-2138-t.jpg', alt: 'Kanceláře – realizace 4' },
+      { src: 'assets/galerie/img-2135.jpg', thumb: 'assets/galerie/img-2135-t.jpg', alt: 'Kanceláře – realizace 5' },
+      { src: 'assets/galerie/img-2132.jpg', thumb: 'assets/galerie/img-2132-t.jpg', alt: 'Kanceláře – realizace 6' },
+      { src: 'assets/galerie/img-1736.jpg', thumb: 'assets/galerie/img-1736-t.jpg', alt: 'Kanceláře – realizace 7' },
+      { src: 'assets/galerie/img-2123.jpg', thumb: 'assets/galerie/img-2123-t.jpg', alt: 'Kanceláře – realizace 8' },
+      { src: 'assets/galerie/img-2008.jpg', thumb: 'assets/galerie/img-2008-t.jpg', alt: 'Kanceláře – realizace 9' },
+      { src: 'assets/galerie/img-1726.jpg', thumb: 'assets/galerie/img-1726-t.jpg', alt: 'Kanceláře – realizace 10' },
+      { src: 'assets/galerie/img-1492.jpg', thumb: 'assets/galerie/img-1492-t.jpg', alt: 'Kanceláře – realizace 11' },
+      { src: 'assets/galerie/img-1429.jpg', thumb: 'assets/galerie/img-1429-t.jpg', alt: 'Kanceláře – realizace 12' }
+    ],
+    'tiny-house': [
+      { src: 'assets/tiny-house.jpg', alt: 'Tiny house na zahradě' },
+      { src: 'assets/galerie/czkg5084.jpg', thumb: 'assets/galerie/czkg5084-t.jpg', alt: 'Tiny house – realizace 2' },
+      { src: 'assets/galerie/nowg9168.jpg', thumb: 'assets/galerie/nowg9168-t.jpg', alt: 'Tiny house – realizace 3' },
+      { src: 'assets/galerie/img-7703.jpg', thumb: 'assets/galerie/img-7703-t.jpg', alt: 'Tiny house – realizace 4' },
+      { src: 'assets/galerie/irgz8043.jpg', thumb: 'assets/galerie/irgz8043-t.jpg', alt: 'Tiny house – realizace 5' },
+      { src: 'assets/galerie/img-7706.jpg', thumb: 'assets/galerie/img-7706-t.jpg', alt: 'Tiny house – realizace 6' },
+      { src: 'assets/galerie/hmbt9990.jpg', thumb: 'assets/galerie/hmbt9990-t.jpg', alt: 'Tiny house – realizace 7' },
+      { src: 'assets/galerie/epmk0123.jpg', thumb: 'assets/galerie/epmk0123-t.jpg', alt: 'Tiny house – realizace 8' },
+      { src: 'assets/galerie/brki3160.jpg', thumb: 'assets/galerie/brki3160-t.jpg', alt: 'Tiny house – realizace 9' },
+      { src: 'assets/galerie/eltc2827-kopie.jpg', thumb: 'assets/galerie/eltc2827-kopie-t.jpg', alt: 'Tiny house – realizace 10' },
+      { src: 'assets/galerie/jeyd9214.jpg', thumb: 'assets/galerie/jeyd9214-t.jpg', alt: 'Tiny house – realizace 11' },
+      { src: 'assets/galerie/ffed3630.jpg', thumb: 'assets/galerie/ffed3630-t.jpg', alt: 'Tiny house – realizace 12' },
+      { src: 'assets/galerie/dhfw8563.jpg', thumb: 'assets/galerie/dhfw8563-t.jpg', alt: 'Tiny house – realizace 13' },
+      { src: 'assets/galerie/guby0855.jpg', thumb: 'assets/galerie/guby0855-t.jpg', alt: 'Tiny house – realizace 14' },
+      { src: 'assets/galerie/hahi4825.jpg', thumb: 'assets/galerie/hahi4825-t.jpg', alt: 'Tiny house – realizace 15' },
+      { src: 'assets/galerie/ykrj2585.jpg', thumb: 'assets/galerie/ykrj2585-t.jpg', alt: 'Tiny house – realizace 16' },
+      { src: 'assets/galerie/yiuc1841.jpg', thumb: 'assets/galerie/yiuc1841-t.jpg', alt: 'Tiny house – realizace 17' },
+      { src: 'assets/galerie/anet7582.jpg', thumb: 'assets/galerie/anet7582-t.jpg', alt: 'Tiny house – realizace 18' },
+      { src: 'assets/galerie/ethz8917.jpg', thumb: 'assets/galerie/ethz8917-t.jpg', alt: 'Tiny house – realizace 19' },
+      { src: 'assets/galerie/yadx9018.jpg', thumb: 'assets/galerie/yadx9018-t.jpg', alt: 'Tiny house – realizace 20' },
+      { src: 'assets/galerie/nhod0856.jpg', thumb: 'assets/galerie/nhod0856-t.jpg', alt: 'Tiny house – realizace 21' },
+      { src: 'assets/galerie/bxbq1204.jpg', thumb: 'assets/galerie/bxbq1204-t.jpg', alt: 'Tiny house – realizace 22' },
+      { src: 'assets/galerie/cyzo5200.jpg', thumb: 'assets/galerie/cyzo5200-t.jpg', alt: 'Tiny house – realizace 23' }
+    ],
+    'uschovny': [
+      { src: 'assets/uschovny.jpg', alt: 'Řada úschovných skříněk' },
+      { src: 'assets/galerie/img-0054.jpg', thumb: 'assets/galerie/img-0054-t.jpg', alt: 'Úschovny – realizace 2' },
+      { src: 'assets/galerie/img-0052.jpg', thumb: 'assets/galerie/img-0052-t.jpg', alt: 'Úschovny – realizace 3' },
+      { src: 'assets/galerie/img-9765.jpg', thumb: 'assets/galerie/img-9765-t.jpg', alt: 'Úschovny – realizace 4' },
+      { src: 'assets/galerie/recepce-46.jpg', thumb: 'assets/galerie/recepce-46-t.jpg', alt: 'Úschovny – realizace 5' },
+      { src: 'assets/galerie/soliter-2.jpg', thumb: 'assets/galerie/soliter-2-t.jpg', alt: 'Úschovny – realizace 6' }
+    ],
+    'sponzoring': [
+      { src: 'assets/sponzoring.jpg', alt: 'Sponzorovaný sportovní tým' },
+      { src: 'assets/galerie/img-0573-2-e1731010315408.jpg', thumb: 'assets/galerie/img-0573-2-e1731010315408-t.jpg', alt: 'Sponzoring – realizace 2' },
+      { src: 'assets/galerie/a6776393-8a2f-4dcf-8bde-d925295ca1e6-2.jpg', thumb: 'assets/galerie/a6776393-8a2f-4dcf-8bde-d925295ca1e6-2-t.jpg', alt: 'Sponzoring – realizace 3' },
+      { src: 'assets/galerie/img-2470-2.jpg', thumb: 'assets/galerie/img-2470-2-t.jpg', alt: 'Sponzoring – realizace 4' },
+      { src: 'assets/galerie/66fb8546-e794-4d07-aec5-4a05898e83aa-2.jpg', thumb: 'assets/galerie/66fb8546-e794-4d07-aec5-4a05898e83aa-2-t.jpg', alt: 'Sponzoring – realizace 5' },
+      { src: 'assets/galerie/836096e9-cf2f-491f-bad8-cc8e7e58986f-2.jpg', thumb: 'assets/galerie/836096e9-cf2f-491f-bad8-cc8e7e58986f-2-t.jpg', alt: 'Sponzoring – realizace 6' },
+      { src: 'assets/galerie/a20b7635-34f3-4974-9e0f-904a1a717aa8-2.jpg', thumb: 'assets/galerie/a20b7635-34f3-4974-9e0f-904a1a717aa8-2-t.jpg', alt: 'Sponzoring – realizace 7' },
+      { src: 'assets/galerie/img-2949-2.jpg', thumb: 'assets/galerie/img-2949-2-t.jpg', alt: 'Sponzoring – realizace 8' },
+      { src: 'assets/galerie/img-3182-2.jpg', thumb: 'assets/galerie/img-3182-2-t.jpg', alt: 'Sponzoring – realizace 9' }
+    ],
+    'skrine': [
+      { src: 'assets/galerie/img-4636-1.jpg', thumb: 'assets/galerie/img-4636-1-t.jpg', alt: 'Skříně a solitéry – realizace 1' },
+      { src: 'assets/galerie/img-4641.jpg', thumb: 'assets/galerie/img-4641-t.jpg', alt: 'Skříně a solitéry – realizace 2' },
+      { src: 'assets/galerie/img-4642.jpg', thumb: 'assets/galerie/img-4642-t.jpg', alt: 'Skříně a solitéry – realizace 3' },
+      { src: 'assets/galerie/img-4655.jpg', thumb: 'assets/galerie/img-4655-t.jpg', alt: 'Skříně a solitéry – realizace 4' },
+      { src: 'assets/galerie/img-4653.jpg', thumb: 'assets/galerie/img-4653-t.jpg', alt: 'Skříně a solitéry – realizace 5' },
+      { src: 'assets/galerie/img-4651.jpg', thumb: 'assets/galerie/img-4651-t.jpg', alt: 'Skříně a solitéry – realizace 6' },
+      { src: 'assets/galerie/img-4650.jpg', thumb: 'assets/galerie/img-4650-t.jpg', alt: 'Skříně a solitéry – realizace 7' },
+      { src: 'assets/galerie/dipr8298.jpg', thumb: 'assets/galerie/dipr8298-t.jpg', alt: 'Skříně a solitéry – realizace 8' },
+      { src: 'assets/galerie/gxhz8884.jpg', thumb: 'assets/galerie/gxhz8884-t.jpg', alt: 'Skříně a solitéry – realizace 9' },
+      { src: 'assets/galerie/bzod2740.jpg', thumb: 'assets/galerie/bzod2740-t.jpg', alt: 'Skříně a solitéry – realizace 10' },
+      { src: 'assets/galerie/recepce-46.jpg', thumb: 'assets/galerie/recepce-46-t.jpg', alt: 'Skříně a solitéry – realizace 11' },
+      { src: 'assets/galerie/soliter-2.jpg', thumb: 'assets/galerie/soliter-2-t.jpg', alt: 'Skříně a solitéry – realizace 12' },
+      { src: 'assets/galerie/kuchyne-5.jpg', thumb: 'assets/galerie/kuchyne-5-t.jpg', alt: 'Skříně a solitéry – realizace 13' },
+      { src: 'assets/galerie/kuchyne-4.jpg', thumb: 'assets/galerie/kuchyne-4-t.jpg', alt: 'Skříně a solitéry – realizace 14' },
+      { src: 'assets/galerie/fxja4185.jpg', thumb: 'assets/galerie/fxja4185-t.jpg', alt: 'Skříně a solitéry – realizace 15' },
+      { src: 'assets/galerie/krwc4740.jpg', thumb: 'assets/galerie/krwc4740-t.jpg', alt: 'Skříně a solitéry – realizace 16' },
+      { src: 'assets/galerie/cnmk7985.jpg', thumb: 'assets/galerie/cnmk7985-t.jpg', alt: 'Skříně a solitéry – realizace 17' },
+      { src: 'assets/galerie/foet2048.jpg', thumb: 'assets/galerie/foet2048-t.jpg', alt: 'Skříně a solitéry – realizace 18' },
+      { src: 'assets/galerie/img-1757.jpg', thumb: 'assets/galerie/img-1757-t.jpg', alt: 'Skříně a solitéry – realizace 19' },
+      { src: 'assets/galerie/img-1760.jpg', thumb: 'assets/galerie/img-1760-t.jpg', alt: 'Skříně a solitéry – realizace 20' },
+      { src: 'assets/galerie/tccq8920.jpg', thumb: 'assets/galerie/tccq8920-t.jpg', alt: 'Skříně a solitéry – realizace 21' },
+      { src: 'assets/galerie/tcoh4083.jpg', thumb: 'assets/galerie/tcoh4083-t.jpg', alt: 'Skříně a solitéry – realizace 22' }
+    ],
+    'doplnky': [
+      { src: 'assets/galerie/img-e7201.jpg', thumb: 'assets/galerie/img-e7201-t.jpg', alt: 'Dřevěné dekorace – realizace 1' },
+      { src: 'assets/galerie/img-7081-kopie.jpg', thumb: 'assets/galerie/img-7081-kopie-t.jpg', alt: 'Dřevěné dekorace – realizace 2' },
+      { src: 'assets/galerie/img-7080.jpg', thumb: 'assets/galerie/img-7080-t.jpg', alt: 'Dřevěné dekorace – realizace 3' },
+      { src: 'assets/galerie/img-7082-kopie.jpg', thumb: 'assets/galerie/img-7082-kopie-t.jpg', alt: 'Dřevěné dekorace – realizace 4' },
+      { src: 'assets/galerie/img-7075-kopie.jpg', thumb: 'assets/galerie/img-7075-kopie-t.jpg', alt: 'Dřevěné dekorace – realizace 5' },
+      { src: 'assets/galerie/img-7072-kopie.jpg', thumb: 'assets/galerie/img-7072-kopie-t.jpg', alt: 'Dřevěné dekorace – realizace 6' },
+      { src: 'assets/galerie/img-8200.jpg', thumb: 'assets/galerie/img-8200-t.jpg', alt: 'Dřevěné dekorace – realizace 7' },
+      { src: 'assets/galerie/img-8198.jpg', thumb: 'assets/galerie/img-8198-t.jpg', alt: 'Dřevěné dekorace – realizace 8' },
+      { src: 'assets/galerie/img-8037.jpg', thumb: 'assets/galerie/img-8037-t.jpg', alt: 'Dřevěné dekorace – realizace 9' },
+      { src: 'assets/galerie/img-7200.jpg', thumb: 'assets/galerie/img-7200-t.jpg', alt: 'Dřevěné dekorace – realizace 10' },
+      { src: 'assets/galerie/img-7053.jpg', thumb: 'assets/galerie/img-7053-t.jpg', alt: 'Dřevěné dekorace – realizace 11' },
+      { src: 'assets/galerie/img-7163.jpg', thumb: 'assets/galerie/img-7163-t.jpg', alt: 'Dřevěné dekorace – realizace 12' }
+    ]
+  };
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-gallery]'));
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightboxImg');
   var lbTitle = document.getElementById('lightboxTitle');
+  var lbCounter = document.getElementById('lightboxCounter');
+  var lbThumbs = document.getElementById('lightboxThumbs');
   var lbClose = document.getElementById('lightboxClose');
   var lbPrev = document.getElementById('lightboxPrev');
   var lbNext = document.getElementById('lightboxNext');
-  var current = 0;
+  var gallery = [];      // fotky právě otevřené kategorie
+  var galleryTitle = '';
+  var current = 0;       // pořadí fotky uvnitř kategorie
   var lastFocus = null;
 
-  function showCard(i) {
-    current = (i + cards.length) % cards.length;
-    var card = cards[current];
-    lbImg.src = card.getAttribute('data-img');
-    lbImg.alt = 'Fotografie realizace: ' + card.getAttribute('data-title');
-    lbTitle.textContent = card.getAttribute('data-title');
-  }
-  cards.forEach(function (card, i) {
-    card.addEventListener('click', function () {
-      lastFocus = card;
-      showCard(i);
-      lightbox.classList.add('open');
-      lbClose.focus();
+  function showPhoto(i) {
+    if (!gallery.length) return;
+    current = (i + gallery.length) % gallery.length;
+    var photo = gallery[current];
+    lbImg.src = photo.src;
+    lbImg.alt = 'Fotografie realizace: ' + galleryTitle + ' – ' + photo.alt;
+    lbTitle.textContent = galleryTitle;
+    lbCounter.textContent = 'Fotka ' + (current + 1) + ' z ' + gallery.length;
+    // šipky a náhledy jen když má kategorie víc fotek
+    var multiple = gallery.length > 1;
+    lbPrev.hidden = !multiple;
+    lbNext.hidden = !multiple;
+    lbThumbs.hidden = !multiple;
+    Array.prototype.forEach.call(lbThumbs.children, function (thumb, t) {
+      thumb.classList.toggle('active', t === current);
+      thumb.setAttribute('aria-current', t === current ? 'true' : 'false');
     });
+    var activeThumb = lbThumbs.children[current];
+    if (activeThumb && multiple) {
+      lbThumbs.scrollTop = activeThumb.offsetTop - (lbThumbs.clientHeight - activeThumb.clientHeight) / 2;
+    }
+    // přednačtení sousedních fotek téže kategorie
+    if (multiple) {
+      [current - 1, current + 1].forEach(function (n) {
+        var preload = new Image();
+        preload.src = gallery[(n + gallery.length) % gallery.length].src;
+      });
+    }
+  }
+
+  function openGallery(card) {
+    var key = card.getAttribute('data-gallery');
+    galleryTitle = card.getAttribute('data-title');
+    gallery = GALLERIES[key] || [{ src: card.getAttribute('data-img'), alt: galleryTitle }];
+    lightbox.setAttribute('aria-label', 'Galerie kategorie: ' + galleryTitle);
+    lbThumbs.innerHTML = '';
+    gallery.forEach(function (photo, i) {
+      var thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.setAttribute('aria-label', 'Fotka ' + (i + 1) + ' z ' + gallery.length + ' – ' + galleryTitle);
+      var img = document.createElement('img');
+      img.src = photo.thumb || photo.src;
+      img.loading = 'lazy';
+      img.alt = '';
+      thumb.appendChild(img);
+      thumb.addEventListener('click', function () { showPhoto(i); });
+      lbThumbs.appendChild(thumb);
+    });
+    lastFocus = card;
+    showPhoto(0);
+    lightbox.classList.add('open');
+    lbClose.focus();
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () { openGallery(card); });
   });
   function closeLightbox() {
     lightbox.classList.remove('open');
     if (lastFocus) lastFocus.focus();
   }
   lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', function () { showCard(current - 1); });
-  lbNext.addEventListener('click', function () { showCard(current + 1); });
+  lbPrev.addEventListener('click', function () { showPhoto(current - 1); });
+  lbNext.addEventListener('click', function () { showPhoto(current + 1); });
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', function (e) {
     if (!lightbox.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showCard(current - 1);
-    if (e.key === 'ArrowRight') showCard(current + 1);
+    if (e.key === 'ArrowLeft') showPhoto(current - 1);
+    if (e.key === 'ArrowRight') showPhoto(current + 1);
   });
+  // listování přejetím prstem (jen uvnitř otevřené kategorie)
+  var touchX = null;
+  lightbox.addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', function (e) {
+    if (touchX === null || gallery.length < 2) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) showPhoto(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
 
   // gentle reveal on scroll (content is visible without JS)
   if ('IntersectionObserver' in window) {
