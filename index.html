@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="assets/logo-mark.png" />
+<link rel="canonical" href="https://vabako.cz/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#20150c" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:site_name" content="Truhlářství Václav Kozel" />
+<meta property="og:title" content="Truhlářství Václav Kozel – nábytek na míru z Hlohové" />
+<meta property="og:description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
+<meta property="og:url" content="https://vabako.cz/" />
+<meta property="og:image" content="https://vabako.cz/assets/kuchyne.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>Truhlářství Václav Kozel – nábytek na míru z Hlohové</title>
+<meta name="description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f2e9;
+    --paper-2:#efe6d6;
+    --card:#fffcf5;
+    --ink:#2a1d11;
+    --ink-2:#6b5a45;
+    --line:#ddd0ba;
+    --bronze:#a06a2c;
+    --bronze-strong:#84531d;
+    --bronze-soft:#e9dcc2;
+    --espresso:#20150c;
+    --espresso-2:#2b1d11;
+    --cream:#f6ecdb;
+    --shadow:0 30px 60px -30px rgba(58,38,16,.45);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#181009;
+      --paper-2:#20160d;
+      --card:#251a10;
+      --ink:#f2e7d3;
+      --ink-2:#c4ae8e;
+      --line:#3d2d1b;
+      --bronze:#cf9a55;
+      --bronze-strong:#e0b276;
+      --bronze-soft:#3a2a17;
+      --espresso:#120b06;
+      --espresso-2:#1a1109;
+      --shadow:0 30px 60px -30px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:500;line-height:1.12;margin:0}
+  h1 em,h2 em{font-style:italic;color:var(--bronze-strong)}
+  .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:calc(100% - 36px)}}
+  :focus-visible{outline:3px solid var(--bronze);outline-offset:3px;border-radius:6px}
+
+  /* preview ribbon */
+  .ribbon{
+    background:var(--bronze-soft);color:var(--ink);text-align:center;
+    font-size:.85rem;font-weight:600;padding:8px 16px;
+  }
+  .ribbon strong{color:var(--bronze-strong)}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--paper) 90%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;gap:30px;min-height:84px;padding-block:10px}
+  .brand{display:flex;align-items:center;gap:15px;text-decoration:none;margin-right:auto;min-width:0}
+  .logo-mark{flex:0 0 auto;display:block;width:82px}
+  .logo-mark img{width:100%;height:auto;object-fit:contain}
+  .logo-text{display:flex;flex-direction:column;justify-content:center;line-height:1.2;white-space:nowrap}
+  .logo-top{display:flex;align-items:center;gap:9px;font-family:"Cinzel",serif;font-weight:600;font-size:.62rem;letter-spacing:.34em;color:var(--ink-2);margin-bottom:3px}
+  .logo-top::before{content:"";width:30px;height:1px;background:var(--bronze);flex:0 0 auto}
+  .logo-name{font-family:"Cinzel",serif;font-weight:700;font-size:1.3rem;letter-spacing:.045em;color:var(--ink)}
+  nav.main{display:flex;gap:28px}
+  nav.main a{text-decoration:none;font-weight:600;font-size:.96rem;padding:10px 2px;color:var(--ink-2);border-bottom:2px solid transparent}
+  nav.main a:hover{color:var(--ink);border-bottom-color:var(--bronze)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:13px 26px;border-radius:999px;
+    font-weight:700;font-size:.97rem;text-decoration:none;border:1px solid transparent;
+    cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .btn-bronze{background:var(--bronze);color:#fff8ec}
+  .btn-bronze:hover{background:var(--bronze-strong)}
+  .btn-dark{background:var(--espresso);color:var(--cream)}
+  .btn-dark:hover{background:var(--espresso-2)}
+  @media (prefers-color-scheme: dark){.btn-dark{background:var(--bronze);color:#fff8ec}.btn-dark:hover{background:var(--bronze-strong)}}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-outline:hover{border-color:var(--bronze);color:var(--bronze-strong)}
+  .btn-outline-cream{border-color:rgba(246,236,219,.45);color:var(--cream);background:transparent}
+  .btn-outline-cream:hover{border-color:var(--cream)}
+  .burger{
+    display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:14px;
+    background:transparent;color:var(--ink);cursor:pointer;padding:12px;flex:0 0 auto;
+  }
+  @media (max-width:920px){
+    nav.main,.header-cta{display:none}
+    .burger{display:block}
+    nav.main.open{
+      display:flex;flex-direction:column;gap:2px;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      padding:10px 20px 16px;box-shadow:var(--shadow);
+    }
+    nav.main.open a{padding:13px 4px;font-size:1.05rem;border-bottom:1px solid var(--line)}
+    nav.main.open a:last-child{border-bottom:0}
+  }
+  @media (max-width:480px){
+    .header-in{min-height:72px;gap:12px}
+    .brand{gap:11px}
+    .logo-mark{width:60px}
+    .logo-name{font-size:1.02rem}
+    .logo-top{font-size:.53rem;letter-spacing:.28em;gap:7px}
+    .logo-top::before{width:20px}
+  }
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--espresso);color:var(--cream)}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(246,236,219,.035) 0 1px,transparent 1px 120px);
+    pointer-events:none;
+  }
+  .hero-watermark{
+    position:absolute;right:-70px;top:-40px;width:520px;max-width:55vw;
+    opacity:.09;pointer-events:none;
+  }
+  .hero-in{position:relative;padding:72px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+  .hero-place{
+    display:flex;align-items:center;gap:12px;font-weight:700;font-size:.85rem;
+    letter-spacing:.14em;text-transform:uppercase;color:#d8ab6d;margin:0 0 24px;
+  }
+  .hero-place::before{content:"";width:38px;height:1px;background:#d8ab6d}
+  h1{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.01em}
+  h1 em{color:#d8ab6d}
+  .lead{font-size:1.16rem;line-height:1.65;color:#e3d3b8;margin:26px 0 34px;max-width:33em}
+  .lead strong{color:var(--cream)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-media{position:relative}
+  .hero-media .main-img{
+    width:100%;height:600px;object-fit:cover;object-position:42% 50%;
+    border-radius:999px 999px 26px 26px;
+    border:1px solid rgba(216,171,109,.35);
+  }
+  .hero-media .small-img{
+    position:absolute;left:-64px;bottom:44px;width:48%;height:215px;object-fit:cover;
+    border-radius:18px;border:6px solid var(--espresso);box-shadow:var(--shadow);
+  }
+  .photo-note{
+    position:absolute;right:18px;bottom:18px;background:rgba(24,15,8,.82);color:#f0e2c8;
+    font-size:.78rem;font-weight:700;padding:7px 13px;border-radius:999px;
+  }
+  .hero-points{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    margin-top:64px;border-top:1px solid rgba(246,236,219,.18);
+  }
+  .hero-points div{padding:26px 30px 34px 0}
+  .hero-points div + div{border-left:1px solid rgba(246,236,219,.18);padding-left:30px}
+  .hero-points strong{display:block;font-family:"Spectral",serif;font-weight:600;font-size:1.14rem;color:var(--cream);margin-bottom:5px}
+  .hero-points span{font-size:.93rem;color:#c9b48f}
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-media{max-width:560px}
+    .hero-media .main-img{height:480px}
+    .hero-media .small-img{left:14px}
+  }
+  @media (max-width:640px){
+    .hero-in{padding-top:44px}
+    .hero-media .main-img{height:400px}
+    .hero-media .small-img{display:none}
+    .hero-actions .btn{flex:1;padding:13px 10px;font-size:.93rem;text-align:center}
+    .hero-points{grid-template-columns:1fr;margin-top:44px}
+    .hero-points div{padding:18px 0}
+    .hero-points div + div{border-left:0;border-top:1px solid rgba(246,236,219,.18);padding-left:0}
+    .hero-points div:last-child{padding-bottom:30px}
+  }
+
+  section{padding:88px 0}
+  @media (max-width:760px){section{padding:60px 0}}
+  .section-head{max-width:46em;margin-bottom:44px}
+  .section-head h2{font-size:clamp(2rem,4.2vw,2.9rem)}
+  .section-head p{color:var(--ink-2);margin:16px 0 0;font-size:1.05rem}
+
+  /* categories mosaic */
+  .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 24px}
+  .card{
+    grid-column:span 4;display:flex;flex-direction:column;
+    border:0;padding:0;background:transparent;cursor:pointer;text-align:left;
+    font:inherit;color:var(--ink);
+  }
+  .card.span7{grid-column:span 7}
+  .card.span5{grid-column:span 5}
+  .card-media{display:block;overflow:hidden;border-radius:20px;box-shadow:0 18px 36px -22px rgba(58,38,16,.5)}
+  .card-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+  .card.span7 .card-media img{aspect-ratio:16/9.6}
+  .card.span5 .card-media img{aspect-ratio:4/3.35}
+  .card:hover .card-media img,.card:focus-visible .card-media img{transform:scale(1.04)}
+  .card-body{display:block;padding:18px 4px 0}
+  .card-body strong{font-family:"Spectral",serif;font-weight:600;font-size:1.38rem;display:flex;align-items:baseline;gap:10px}
+  .card-body strong .arr{font-family:"Manrope",sans-serif;font-size:1rem;color:var(--bronze);transition:transform .2s ease}
+  .card:hover .arr{transform:translateX(4px)}
+  .card-body .desc{display:block;color:var(--ink-2);font-size:.96rem;margin-top:4px;max-width:34em}
+  @media (max-width:920px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .card,.card.span5{grid-column:span 1}
+    .card.span7{grid-column:span 2}
+    .card.span5 .card-media img{aspect-ratio:4/3}
+  }
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr;gap:30px}
+    .card.span7{grid-column:span 1}
+    .card.span7 .card-media img{aspect-ratio:4/3}
+  }
+  .also{
+    margin-top:48px;padding-top:28px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .also .also-label{font-family:"Spectral",serif;font-weight:600;font-size:1.1rem;margin-right:8px}
+  .chip{
+    border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:8px 17px;font-size:.93rem;font-weight:600;color:var(--ink-2);
+  }
+
+  /* services */
+  .services{background:var(--paper-2);border-block:1px solid var(--line)}
+  .services-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+  .services-intro{position:sticky;top:120px}
+  .services-intro h2{font-size:clamp(2rem,4.2vw,2.9rem)}
+  .services-intro p{color:var(--ink-2);margin:16px 0 28px;font-size:1.05rem}
+  .service-rows{border-top:1px solid var(--line)}
+  .service-row{
+    display:grid;grid-template-columns:56px 1fr;gap:6px 20px;
+    padding:26px 4px;border-bottom:1px solid var(--line);
+  }
+  .service-row .num{font-family:"Spectral",serif;font-style:italic;font-size:1.15rem;color:var(--bronze);padding-top:4px}
+  .service-row h3{font-size:1.5rem;font-weight:600}
+  .service-row p{grid-column:2;margin:2px 0 0;color:var(--ink-2);max-width:36em}
+  .materials{margin-top:30px;color:var(--ink-2);font-size:.98rem}
+  .materials strong{color:var(--ink);font-family:"Spectral",serif;font-size:1.08rem}
+  @media (max-width:880px){
+    .services-grid{grid-template-columns:1fr;gap:36px}
+    .services-intro{position:static}
+  }
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;position:relative}
+  .steps::before{content:"";position:absolute;top:27px;left:0;right:0;height:1px;background:var(--line)}
+  .step{position:relative}
+  .step-num{
+    width:54px;height:54px;border-radius:50%;background:var(--paper);
+    border:1px solid var(--bronze);color:var(--bronze-strong);
+    display:grid;place-items:center;font-family:"Spectral",serif;font-style:italic;
+    font-size:1.3rem;margin-bottom:20px;position:relative;z-index:1;
+  }
+  .step h3{font-size:1.32rem;font-weight:600;margin-bottom:8px}
+  .step p{margin:0;color:var(--ink-2);font-size:.97rem}
+  @media (max-width:920px){
+    .steps{grid-template-columns:repeat(2,1fr);gap:34px 28px}
+    .steps::before{display:none}
+  }
+  @media (max-width:540px){.steps{grid-template-columns:1fr}}
+
+  /* about */
+  .about{background:var(--paper-2);border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;align-items:center}
+  .about-fig{position:relative;margin:0}
+  .about-fig img{
+    width:100%;height:520px;object-fit:cover;
+    border-radius:999px 999px 26px 26px;box-shadow:var(--shadow);
+  }
+  .about-text h2{font-size:clamp(2rem,4.2vw,2.9rem);margin-bottom:20px}
+  .about-text p{color:var(--ink-2);margin:0 0 16px;max-width:36em;font-size:1.04rem}
+  .about-text p strong{color:var(--ink)}
+  .about-text .btn{margin-top:14px}
+  .signature{
+    font-family:"Spectral",serif;font-style:italic;font-size:1.25rem;color:var(--bronze-strong);
+    margin:22px 0 0;
+  }
+  @media (max-width:880px){
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-fig{max-width:480px}
+    .about-fig img{height:400px}
+  }
+
+  /* what the preview brings */
+  .change-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;border-top:1px solid var(--line)}
+  .change{padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+  .change .num{font-family:"Spectral",serif;font-style:italic;font-size:1.1rem;color:var(--bronze);padding-top:3px}
+  .change h3{font-size:1.3rem;font-weight:600}
+  .change p{grid-column:2;margin:2px 0 0;color:var(--ink-2);font-size:.97rem}
+  @media (max-width:760px){.change-list{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{background:var(--espresso);color:var(--cream);position:relative;overflow:hidden}
+  .contact::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(246,236,219,.03) 0 1px,transparent 1px 120px);
+    pointer-events:none;
+  }
+  .contact .wrap{position:relative}
+  .contact h2{font-size:clamp(2.2rem,4.8vw,3.4rem);max-width:15em}
+  .contact h2 em{color:#d8ab6d}
+  .contact .sub{color:#d9c6a4;max-width:40em;margin:20px 0 48px;font-size:1.05rem}
+  .contact a.current{color:#e8bd85;font-weight:700;text-underline-offset:3px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .contact-item{border-top:1px solid rgba(246,236,219,.2);padding:18px 0}
+  .contact-item:last-child{border-bottom:1px solid rgba(246,236,219,.2)}
+  .contact-item .k{font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#c8a878;display:block;margin-bottom:4px}
+  .contact-item .v{font-size:1.28rem;font-weight:600;font-family:"Spectral",serif}
+  .contact-item a{text-decoration:none}
+  .contact-item a:hover{color:#e8bd85}
+  .poptavka{border:1px solid rgba(216,171,109,.4);border-radius:24px;padding:32px;background:rgba(246,236,219,.04)}
+  .poptavka h3{font-size:1.45rem;font-weight:600;margin-bottom:16px}
+  .poptavka ul{margin:0;padding:0;list-style:none;color:#e0cfae}
+  .poptavka li{padding:7px 0 7px 32px;position:relative}
+  .poptavka li::before{content:"✓";position:absolute;left:0;top:7px;color:#d8ab6d;font-weight:800}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  @media (max-width:860px){
+    .contact-grid{grid-template-columns:1fr;gap:36px}
+    .poptavka{padding:26px 22px}
+    .contact-actions .btn{flex:1;padding:13px 8px;font-size:.93rem}
+  }
+
+  /* footer */
+  footer{background:var(--espresso);color:#bfa887;border-top:1px solid rgba(246,236,219,.14);padding:48px 0 52px;font-size:.94rem}
+  .footer-in{display:flex;flex-wrap:wrap;gap:28px 56px;justify-content:space-between;align-items:flex-start}
+  .footer-logo{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .footer-logo .logo-mark{width:72px}
+  .footer-logo .logo-name{color:var(--cream);font-size:1.14rem}
+  .footer-logo .logo-top{color:#c8a878;font-size:.56rem}
+  footer a{color:#e0cfae;text-decoration:none}
+  footer a:hover{color:#e8bd85;text-decoration:underline;text-underline-offset:3px}
+  footer .cats{max-width:40em;line-height:1.9}
+  footer .note{margin-top:14px;color:#9a8461}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:80;background:rgba(15,9,4,.93);
+    display:none;place-items:center;padding:22px;
+  }
+  .lightbox.open{display:grid}
+  .lightbox figure{margin:0;max-width:min(960px,100%)}
+  .lightbox img{width:100%;max-height:74vh;object-fit:contain;border-radius:18px}
+  .lightbox figcaption{color:#f0e4cf;text-align:center;margin-top:18px;font-family:"Spectral",serif;font-size:1.25rem}
+  .lightbox figcaption small{display:block;color:#bfae94;font-family:"Manrope",sans-serif;font-size:.85rem;margin-top:4px}
+  .lb-btn{
+    position:absolute;width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(246,236,219,.35);background:rgba(32,21,12,.85);color:#f3eadd;
+    font-size:1.35rem;cursor:pointer;line-height:1;display:grid;place-items:center;
+  }
+  .lb-btn:hover{border-color:#d8ab6d;color:#e8bd85}
+  .lightbox .close{top:18px;right:18px}
+  .lightbox .prev{left:18px;top:50%;transform:translateY(-50%)}
+  .lightbox .next{right:18px;top:50%;transform:translateY(-50%)}
+  @media (max-width:640px){
+    .lightbox .prev{left:10px}
+    .lightbox .next{right:10px}
+    .lb-btn{width:46px;height:46px}
+  }
+
+  .reveal.in{animation:rise .55s ease both}
+  @keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#uvod" aria-label="Truhlářství Václav Kozel – úvod">
+      <picture class="logo-mark" aria-hidden="true">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mark-dark.png" />
+        <img src="assets/logo-mark.png" alt="" width="572" height="381" />
+      </picture>
+      <span class="logo-text">
+        <span class="logo-top">TRUHLÁŘSTVÍ</span>
+        <span class="logo-name">VÁCLAV KOZEL</span>
+      </span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Hlavní navigace">
+      <a href="#kategorie">Realizace</a>
+      <a href="#sluzby">Co vyrábím</a>
+      <a href="#postup">Postup zakázky</a>
+      <a href="#o-mne">O mně</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-dark header-cta" href="#kontakt">Nezávazná poptávka</a>
+    <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="uvod">
+
+  <!-- ÚVOD -->
+  <div class="hero">
+    <img class="hero-watermark" src="assets/logo-mark-dark.png" alt="" aria-hidden="true" />
+    <div class="wrap hero-in">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-place">Hlohová u Staňkova · zakázková výroba</p>
+          <h1>Nábytek, který vzniká <em>přesně pro váš prostor.</em></h1>
+          <p class="lead">Jsem <strong>Václav Kozel, truhlář a stolař</strong>. Navrhuji, vyrábím a montuji kuchyně, vestavěné skříně, schodiště i vybavení provozoven – každou zakázku osobně, od prvního zaměření po poslední seřízení dvířek.</p>
+          <div class="hero-actions">
+            <a class="btn btn-bronze" href="#kategorie">Prohlédnout realizace</a>
+            <a class="btn btn-outline-cream" href="tel:+420727887550">Zavolat: 727 887 550</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img class="main-img" src="assets/kuchyne.jpg" alt="Kuchyně na míru s dřevěnými dvířky, černými horními skříňkami a ostrůvkem" fetchpriority="high" />
+          <img class="small-img" src="assets/loznice.jpg" alt="Vestavěná skříň v ložnici" />
+          <span class="photo-note">Skutečné realizace</span>
+        </div>
+      </div>
+      <div class="hero-points">
+        <div><strong>Jeden člověk od začátku do konce</strong><span>Návrh, výroba i montáž bez předávání mezi firmami. Vždy víte, s kým mluvíte.</span></div>
+        <div><strong>Na míru do posledního centimetru</strong><span>Řešení i pro atypické rozměry, niky, podkroví a malé prostory.</span></div>
+        <div><strong>Osvědčené materiály</strong><span>Laminované desky Egger a Kronospan, spárovka i KVH hranoly.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KATEGORIE -->
+  <section id="kategorie">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Realizace podle <em>místností a účelu</em></h2>
+        <p>Každá fotografie je skutečná zakázka. Klepnutím si ji zvětšíte a můžete listovat dál – uvidíte, co všechno může v dílně vzniknout.</p>
+      </div>
+
+      <div class="cards">
+        <button class="card span7 reveal" data-title="Kuchyně" data-img="assets/kuchyne.jpg">
+          <span class="card-media"><img src="assets/kuchyne.jpg" alt="Kuchyně na míru s dřevěnými dvířky a ostrůvkem" style="object-position:50% 62%" loading="lazy" /></span>
+          <span class="card-body"><strong>Kuchyně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Linky, ostrůvky a úložné prostory navržené přesně podle vašeho půdorysu a způsobu vaření.</span></span>
+        </button>
+        <button class="card span5 reveal" data-title="Ložnice a vestavěné skříně" data-img="assets/loznice.jpg">
+          <span class="card-media"><img src="assets/loznice.jpg" alt="Vestavěná skříň v ložnici" loading="lazy" /></span>
+          <span class="card-body"><strong>Ložnice a skříně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Vestavěné skříně od podlahy po strop, které využijí každý centimetr stěny.</span></span>
+        </button>
+        <button class="card reveal" data-title="Dětské pokoje" data-img="assets/detsky-pokoj.jpg">
+          <span class="card-media"><img src="assets/detsky-pokoj.jpg" alt="Dětský pokoj s postelí a vestavěným nábytkem" loading="lazy" /></span>
+          <span class="card-body"><strong>Dětské pokoje <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Postele, pracovní stoly a úložný nábytek, který poroste spolu s dítětem.</span></span>
+        </button>
+        <button class="card reveal" data-title="Předsíně a botníky" data-img="assets/predsin.jpg">
+          <span class="card-media"><img src="assets/predsin.jpg" alt="Předsíň s vestavěnými skříněmi" loading="lazy" /></span>
+          <span class="card-body"><strong>Předsíně a botníky <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Pořádek hned za vstupními dveřmi – boty, kabáty i drobnosti mají své místo.</span></span>
+        </button>
+        <button class="card reveal" data-title="Obývací pokoje" data-img="assets/obyvak.jpg">
+          <span class="card-media"><img src="assets/obyvak.jpg" alt="Obývací pokoj s policemi na míru" loading="lazy" /></span>
+          <span class="card-body"><strong>Obývací pokoje <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Police, knihovny a nábytek, který obývacímu pokoji dá řád i charakter.</span></span>
+        </button>
+        <button class="card span5 reveal" data-title="Koupelny" data-img="assets/koupelna.jpg">
+          <span class="card-media"><img src="assets/koupelna.jpg" alt="Koupelnová skříňka ze dřeva" loading="lazy" /></span>
+          <span class="card-body"><strong>Koupelny <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Skříňky pod umyvadlo a úložné sestavy do vlhkého prostředí koupelny.</span></span>
+        </button>
+        <button class="card span7 reveal" data-title="Schodiště" data-img="assets/schodiste.jpg">
+          <span class="card-media"><img src="assets/schodiste.jpg" alt="Dřevěné schodiště pohledem shora" loading="lazy" /></span>
+          <span class="card-body"><strong>Schodiště <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Dřevěná schodiště na míru – bezpečná, pohodlná a sladěná se zbytkem interiéru.</span></span>
+        </button>
+        <button class="card reveal" data-title="Recepce" data-img="assets/recepce.jpg">
+          <span class="card-media"><img src="assets/recepce.jpg" alt="Recepční pult" loading="lazy" /></span>
+          <span class="card-body"><strong>Recepce <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Recepční pulty a vybavení provozoven, které dělají dobrý první dojem.</span></span>
+        </button>
+        <button class="card reveal" data-title="Kanceláře" data-img="assets/kancelare.jpg">
+          <span class="card-media"><img src="assets/kancelare.jpg" alt="Kancelář s vestavěnými skříněmi" loading="lazy" /></span>
+          <span class="card-body"><strong>Kanceláře <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Pracovní stoly a úložné sestavy pro klidnou a přehlednou práci.</span></span>
+        </button>
+        <button class="card reveal" data-title="Tiny house" data-img="assets/tiny-house.jpg">
+          <span class="card-media"><img src="assets/tiny-house.jpg" alt="Tiny house na zahradě" loading="lazy" /></span>
+          <span class="card-body"><strong>Tiny house <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Vybavení a úpravy malých domů, kde se počítá každý centimetr.</span></span>
+        </button>
+        <button class="card span7 reveal" data-title="Úschovny" data-img="assets/uschovny.jpg">
+          <span class="card-media"><img src="assets/uschovny.jpg" alt="Řada úschovných skříněk" loading="lazy" /></span>
+          <span class="card-body"><strong>Úschovny <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Šatní skříňky a úschovné boxy pro školy, sportoviště i provozovny.</span></span>
+        </button>
+        <button class="card span5 reveal" data-title="Sponzoring" data-img="assets/sponzoring.jpg">
+          <span class="card-media"><img src="assets/sponzoring.jpg" alt="Sponzorovaný sportovní tým" loading="lazy" /></span>
+          <span class="card-body"><strong>Sponzoring <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Podpora místního sportu – protože dobrá práce má vracet i okolí.</span></span>
+        </button>
+      </div>
+
+      <div class="also reveal">
+        <span class="also-label">Dále vyrábím:</span>
+        <span class="chip">Pergoly</span>
+        <span class="chip">Lavice</span>
+        <span class="chip">Dřevěné dekorace</span>
+        <span class="chip">Skříně a solitéry</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CO VYRÁBÍM -->
+  <section class="services" id="sluzby">
+    <div class="wrap services-grid">
+      <div class="services-intro reveal">
+        <h2>Co všechno <em>u mě vzniká</em></h2>
+        <p>Zakázková výroba pro domácnosti i firmy. A když si nejste jistí, jestli váš nápad do truhlařiny spadá, prostě se zeptejte – rád poradím.</p>
+        <a class="btn btn-outline" href="#kontakt">Zeptat se na zakázku</a>
+        <p class="materials"><strong>Materiály, se kterými pracuji:</strong><br />laminované desky Egger a Kronospan, spárovka Hevea a KVH hranoly.</p>
+      </div>
+      <div class="service-rows reveal">
+        <div class="service-row"><span class="num">01</span><h3>Vestavěné skříně</h3><p>Využití každého centimetru – do nik, pod schody i do podkroví se šikmým stropem.</p></div>
+        <div class="service-row"><span class="num">02</span><h3>Kuchyňský nábytek</h3><p>Kuchyně na míru včetně vestavěných spotřebičů a promyšleného úložného prostoru.</p></div>
+        <div class="service-row"><span class="num">03</span><h3>Recepční pulty</h3><p>Reprezentativní pulty a vybavení pro recepce, kanceláře a provozovny.</p></div>
+        <div class="service-row"><span class="num">04</span><h3>Nábytek ze spárovky</h3><p>Stoly, lavice a další kusy z masivní spárovky s přiznanou kresbou dřeva.</p></div>
+        <div class="service-row"><span class="num">05</span><h3>Pergoly a lavice</h3><p>Venkovní dřevěné konstrukce a sezení na zahradu i terasu.</p></div>
+        <div class="service-row"><span class="num">06</span><h3>Dřevěné dekorace</h3><p>Menší kusy a doplňky podle vašeho přání – i jako dárek.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTUP -->
+  <section id="postup">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Jak probíhá <em>spolupráce</em></h2>
+        <p>Čtyři kroky od prvního nápadu po hotový nábytek u vás doma. Po celou dobu jednáte přímo se mnou.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">1</div><h3>Poptávka a zaměření</h3><p>Popíšete, co potřebujete, a domluvíme si zaměření prostoru přímo u vás.</p></div>
+        <div class="step reveal"><div class="step-num">2</div><h3>Návrh a materiály</h3><p>Navrhnu řešení a společně vybereme materiál, dekor, kování i detaily.</p></div>
+        <div class="step reveal"><div class="step-num">3</div><h3>Výroba v dílně</h3><p>Nábytek vyrobím ve své dílně v Hlohové u Staňkova.</p></div>
+        <div class="step reveal"><div class="step-num">4</div><h3>Montáž u vás</h3><p>Hotové díly přivezu, smontuji a seřídím přímo na místě.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O MNĚ -->
+  <section class="about" id="o-mne">
+    <div class="wrap about-grid">
+      <figure class="about-fig reveal">
+        <img src="assets/recepce.jpg" alt="Recepční pult – ukázka realizace" loading="lazy" />
+        <span class="photo-note">Ukázka realizace: recepce</span>
+      </figure>
+      <div class="about-text reveal">
+        <h2>Jsem Václav Kozel, <em>truhlář a stolař</em> z Hlohové.</h2>
+        <p><strong>Navrhuji, vyrábím a montuji nábytek na míru</strong> – od kuchyní a vestavěných skříní přes recepční pulty až po pergoly, lavice a dřevěné dekorace.</p>
+        <p>Protože celou zakázku dělám sám, máte od prvního zaměření po poslední seřízení dvířek jednoho člověka, na kterého se můžete obrátit. Nic se neztratí mezi obchodníkem, výrobcem a montážní partou.</p>
+        <p>Fotografie na této stránce jsou skutečné realizace z mé dílny.</p>
+        <p class="signature">— Václav Kozel, majitel</p>
+        <a class="btn btn-dark" href="tel:+420727887550">Zavolejte mi: 727 887 550</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <h2 class="reveal">Máte představu o nábytku na míru? <em>Pojďme ji probrat.</em></h2>
+      <p class="sub reveal">Zavolejte, napište e-mail, nebo pošlete zprávu přes WhatsApp. Rád s vámi proberu, co by u vás mohlo vzniknout.</p>
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="contact-item"><span class="k">Telefon</span><span class="v"><a href="tel:+420727887550">+420 727 887 550</a></span></div>
+          <div class="contact-item"><span class="k">E-mail</span><span class="v"><a href="mailto:truhlarstvi@vabako.cz">truhlarstvi@vabako.cz</a></span></div>
+          <div class="contact-item"><span class="k">WhatsApp</span><span class="v"><a href="https://api.whatsapp.com/send?phone=420727887550" target="_blank" rel="noopener">Napsat na WhatsApp</a></span></div>
+          <div class="contact-item"><span class="k">Adresa dílny</span><span class="v">Hlohová 69, 345 61 Hlohová</span></div>
+        </div>
+        <div class="poptavka reveal">
+          <h3>Co poslat v první zprávě</h3>
+          <ul>
+            <li>Co má vzniknout (kuchyně, skříň, schodiště…)</li>
+            <li>Přibližné rozměry prostoru</li>
+            <li>Fotku místa, kam má nábytek přijít</li>
+            <li>Představu o materiálu a barvě, pokud ji máte</li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-bronze" href="tel:+420727887550">Zavolat</a>
+            <a class="btn btn-outline-cream" href="https://api.whatsapp.com/send?phone=420727887550" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-outline-cream" href="mailto:truhlarstvi@vabako.cz">E-mail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <div class="footer-logo" aria-label="Truhlářství Václav Kozel">
+        <span class="logo-mark" aria-hidden="true"><img src="assets/logo-mark-dark.png" alt="" width="572" height="381" /></span>
+        <span class="logo-text">
+          <span class="logo-top">TRUHLÁŘSTVÍ</span>
+          <span class="logo-name">VÁCLAV KOZEL</span>
+        </span>
+      </div>
+      Hlohová 69, 345 61 Hlohová<br />
+      <a href="tel:+420727887550">+420 727 887 550</a> · <a href="mailto:truhlarstvi@vabako.cz">truhlarstvi@vabako.cz</a> · <a href="https://www.vabako.cz" target="_blank" rel="noopener">vabako.cz</a>
+      <div class="note">© Truhlářství Václav Kozel · Zakázková výroba nábytku na míru</div>
+    </div>
+    <div class="cats">Dětské pokoje · Kuchyně · Ložnice · Předsíně a botníky · Kanceláře · Tiny house · Schodiště · Recepce · Úschovny · Koupelny · Obývací pokoje · Sponzoring</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie realizace">
+  <button class="lb-btn close" id="lightboxClose" aria-label="Zavřít">×</button>
+  <button class="lb-btn prev" id="lightboxPrev" aria-label="Předchozí fotografie">‹</button>
+  <button class="lb-btn next" id="lightboxNext" aria-label="Další fotografie">›</button>
+  <figure>
+    <img id="lightboxImg" src="assets/kuchyne.jpg" alt="" />
+    <figcaption><span id="lightboxTitle"></span><small>Skutečná realizace – Truhlářství Václav Kozel</small></figcaption>
+  </figure>
+</div>
+
+<script>
+  // mobile menu
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Otevřít menu');
+    }
+  });
+
+  // lightbox gallery with prev/next
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbTitle = document.getElementById('lightboxTitle');
+  var lbClose = document.getElementById('lightboxClose');
+  var lbPrev = document.getElementById('lightboxPrev');
+  var lbNext = document.getElementById('lightboxNext');
+  var current = 0;
+  var lastFocus = null;
+
+  function showCard(i) {
+    current = (i + cards.length) % cards.length;
+    var card = cards[current];
+    lbImg.src = card.getAttribute('data-img');
+    lbImg.alt = 'Fotografie realizace: ' + card.getAttribute('data-title');
+    lbTitle.textContent = card.getAttribute('data-title');
+  }
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function () {
+      lastFocus = card;
+      showCard(i);
+      lightbox.classList.add('open');
+      lbClose.focus();
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    if (lastFocus) lastFocus.focus();
+  }
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', function () { showCard(current - 1); });
+  lbNext.addEventListener('click', function () { showCard(current + 1); });
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showCard(current - 1);
+    if (e.key === 'ArrowRight') showCard(current + 1);
+  });
+
+  // gentle reveal on scroll (content is visible without JS)
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
+</script>
+</body>
+</html>
