@@ -1,0 +1,22 @@
+name: Deploy galerie
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rozbalit balicek
+        run: |
+          cat vabako-deploy-galerie.zip.part-* > /tmp/deploy.zip
+          unzip -o /tmp/deploy.zip -d .
+          rm -f vabako-deploy-galerie.zip.part-*
+      - name: Commit
+        run: |
+          git config user.name "vabako"
+          git config user.email "vabako@users.noreply.github.com"
+          git add -A
+          git commit -m "Galerie realizaci podle kategorii" || echo "zadne zmeny"
+          git push
