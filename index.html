@@ -1172,6 +1172,31 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   }
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2fb0ffd1605d4248a3ce87ad704fb8ce"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var excluded = false;
+  try {
+    if (new URLSearchParams(window.location.search).get('vyloucit') === '1') {
+      localStorage.setItem('vabako-no-analytics', '1');
+      var banner = document.createElement('div');
+      banner.textContent = 'Tvoje návštěvy se nebudou počítat';
+      banner.setAttribute('role', 'status');
+      banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;padding:14px 18px;border-radius:12px;background:#2b1d12;color:#fff;text-align:center;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)';
+      document.body.appendChild(banner);
+      setTimeout(function () { banner.remove(); }, 6000);
+    }
+    excluded = localStorage.getItem('vabako-no-analytics') === '1';
+  } catch (e) {}
+  if (!excluded) {
+    var beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', '{"token": "2fb0ffd1605d4248a3ce87ad704fb8ce"}');
+    document.body.appendChild(beacon);
+  }
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
