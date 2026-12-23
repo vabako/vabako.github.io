@@ -12,12 +12,12 @@
 <meta property="og:locale" content="cs_CZ" />
 <meta property="og:site_name" content="Truhlářství Václav Kozel" />
 <meta property="og:title" content="Truhlářství Václav Kozel – nábytek na míru z Hlohové" />
-<meta property="og:description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
+<meta property="og:description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven, opravy a částečné rekonstrukce kuchyní. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
 <meta property="og:url" content="https://vabako.cz/" />
 <meta property="og:image" content="https://vabako.cz/assets/kuchyne.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Truhlářství Václav Kozel – nábytek na míru z Hlohové</title>
-<meta name="description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
+<meta name="description" content="Zakázková truhlářská výroba z Hlohové u Staňkova: kuchyně, vestavěné skříně, schodiště, dětské pokoje i vybavení provozoven, opravy a částečné rekonstrukce kuchyní. Návrh, výrobu i montáž zajišťuje osobně Václav Kozel." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
@@ -95,7 +95,7 @@
   .logo-top{display:flex;align-items:center;gap:9px;font-family:"Cinzel",serif;font-weight:600;font-size:.62rem;letter-spacing:.34em;color:var(--ink-2);margin-bottom:3px}
   .logo-top::before{content:"";width:30px;height:1px;background:var(--bronze);flex:0 0 auto}
   .logo-name{font-family:"Cinzel",serif;font-weight:700;font-size:1.3rem;letter-spacing:.045em;color:var(--ink)}
-  nav.main{display:flex;gap:28px}
+  nav.main{display:flex;gap:24px}
   nav.main a{text-decoration:none;font-weight:600;font-size:.96rem;padding:10px 2px;color:var(--ink-2);border-bottom:2px solid transparent}
   nav.main a:hover{color:var(--ink);border-bottom-color:var(--bronze)}
   .btn{
@@ -201,6 +201,7 @@
   }
 
   section{padding:88px 0}
+  section[id]{scroll-margin-top:96px}
   @media (max-width:760px){section{padding:60px 0}}
   .section-head{max-width:46em;margin-bottom:44px}
   .section-head h2{font-size:clamp(2rem,4.2vw,2.9rem)}
@@ -215,7 +216,13 @@
   }
   .card.span7{grid-column:span 7}
   .card.span5{grid-column:span 5}
-  .card-media{display:block;overflow:hidden;border-radius:20px;box-shadow:0 18px 36px -22px rgba(58,38,16,.5)}
+  .card-media{display:block;position:relative;overflow:hidden;border-radius:20px;box-shadow:0 18px 36px -22px rgba(58,38,16,.5)}
+  .card-badge{
+    position:absolute;top:16px;left:16px;z-index:2;
+    background:var(--bronze);color:#fff8ec;
+    font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+  }
   .card-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
   .card.span7 .card-media img{aspect-ratio:16/9.6}
   .card.span5 .card-media img{aspect-ratio:4/3.35}
@@ -248,6 +255,78 @@
   button.chip{font:inherit;font-size:.93rem;cursor:pointer}
   button.chip:hover{border-color:var(--bronze);color:var(--bronze-strong)}
 
+  /* opravy a částečné rekonstrukce */
+  .repairs{background:var(--espresso);color:var(--cream);position:relative;overflow:hidden}
+  .repairs::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(246,236,219,.03) 0 1px,transparent 1px 120px);
+    pointer-events:none;
+  }
+  .repairs .wrap{position:relative}
+  .repairs-head{display:grid;grid-template-columns:1.05fr .95fr;gap:36px 72px;align-items:end;margin-bottom:44px}
+  .repairs-head h2{font-size:clamp(2rem,4.2vw,2.9rem)}
+  .repairs-head h2 em{color:#d8ab6d}
+  .repairs-head p{color:#d9c6a4;margin:0;font-size:1.05rem;max-width:34em}
+  .repairs-head p strong{color:var(--cream)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+  .compare figure,.repair-photos figure{margin:0;position:relative}
+  .photo-btn{
+    display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;
+    position:relative;border-radius:20px;overflow:hidden;text-align:left;font:inherit;
+  }
+  .photo-btn img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+  .photo-btn:hover img,.photo-btn:focus-visible img{transform:scale(1.03)}
+  .photo-badge{
+    position:absolute;top:16px;left:16px;z-index:2;
+    background:rgba(24,15,8,.85);color:#f0e2c8;
+    font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+  }
+  .photo-badge.after{background:var(--bronze);color:#fff8ec}
+  .compare figcaption{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+    padding:52px 22px 18px;color:#e6d7ba;font-size:.95rem;
+    background:linear-gradient(to top,rgba(15,9,4,.9) 30%,transparent);
+    border-radius:0 0 20px 20px;
+  }
+  .compare figcaption strong{
+    display:block;font-family:"Spectral",serif;font-weight:600;font-size:1.22rem;color:var(--cream);
+  }
+  .compare-arrow{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+    width:56px;height:56px;border-radius:50%;
+    background:var(--bronze);color:#fff8ec;border:5px solid var(--espresso);
+    display:grid;place-items:center;font-size:1.4rem;line-height:1;pointer-events:none;
+  }
+  .repairs-bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:40px 64px;margin-top:56px;align-items:start}
+  .repairs-bottom h3{font-size:1.55rem;font-weight:600;margin-bottom:8px}
+  .repair-list{border-top:1px solid rgba(246,236,219,.2)}
+  .repair-item{padding:20px 2px;border-bottom:1px solid rgba(246,236,219,.2)}
+  .repair-item h4{
+    font-family:"Spectral",serif;font-weight:600;font-size:1.28rem;line-height:1.2;margin:0 0 4px;
+  }
+  .repair-item p{margin:0;color:#c9b48f;font-size:.97rem;max-width:34em}
+  .repairs-cta{margin-top:28px}
+  .repairs-cta p{color:#d9c6a4;margin:0 0 18px;max-width:34em}
+  .repairs-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .repair-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .repair-photos figure:nth-child(2){margin-top:40px}
+  .repair-photos .photo-btn{border-radius:16px}
+  .repair-photos figcaption{padding:12px 4px 0;color:#c9b48f;font-size:.9rem}
+  @media (max-width:880px){
+    .repairs-head,.repairs-bottom{grid-template-columns:1fr}
+    .repairs-head{gap:18px}
+  }
+  @media (max-width:640px){
+    .compare{grid-template-columns:1fr;gap:20px}
+    .compare-arrow{transform:translate(-50%,-50%) rotate(90deg)}
+    .compare figcaption{padding:44px 18px 14px;font-size:.9rem}
+    .repair-photos{gap:14px}
+    .repair-photos figure:nth-child(2){margin-top:22px}
+    .repair-photos figcaption{font-size:.84rem}
+    .repairs-cta .actions .btn{flex:1;padding:13px 8px;font-size:.93rem}
+  }
+
   /* services */
   .services{background:var(--paper-2);border-block:1px solid var(--line)}
   .services-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
@@ -262,6 +341,7 @@
   .service-row .num{font-family:"Spectral",serif;font-style:italic;font-size:1.15rem;color:var(--bronze);padding-top:4px}
   .service-row h3{font-size:1.5rem;font-weight:600}
   .service-row p{grid-column:2;margin:2px 0 0;color:var(--ink-2);max-width:36em}
+  .service-row p a{color:var(--bronze-strong);font-weight:700;text-underline-offset:3px}
   .materials{margin-top:30px;color:var(--ink-2);font-size:.98rem}
   .materials strong{color:var(--ink);font-family:"Spectral",serif;font-size:1.08rem}
   @media (max-width:880px){
@@ -421,6 +501,7 @@
     </a>
     <nav class="main" id="mainNav" aria-label="Hlavní navigace">
       <a href="#kategorie">Realizace</a>
+      <a href="#opravy">Opravy</a>
       <a href="#sluzby">Co vyrábím</a>
       <a href="#postup">Postup zakázky</a>
       <a href="#o-mne">O mně</a>
@@ -443,7 +524,7 @@
         <div>
           <p class="hero-place">Hlohová u Staňkova · zakázková výroba</p>
           <h1>Nábytek, který vzniká <em>přesně pro váš prostor.</em></h1>
-          <p class="lead">Jsem <strong>Václav Kozel, truhlář a stolař</strong>. Navrhuji, vyrábím a montuji kuchyně, vestavěné skříně, schodiště i vybavení provozoven – každou zakázku osobně, od prvního zaměření po poslední seřízení dvířek.</p>
+          <p class="lead">Jsem <strong>Václav Kozel, truhlář a stolař</strong>. Navrhuji, vyrábím a montuji kuchyně, vestavěné skříně, schodiště i vybavení provozoven – každou zakázku osobně, od prvního zaměření po poslední seřízení dvířek. Opravím i stávající nábytek a vyměním jen část kuchyně, která už dosloužila.</p>
           <div class="hero-actions">
             <a class="btn btn-bronze" href="#kategorie">Prohlédnout realizace</a>
             <a class="btn btn-outline-cream" href="tel:+420727887550">Zavolat: 727 887 550</a>
@@ -476,7 +557,11 @@
           <span class="card-media"><img src="assets/kuchyne.jpg" alt="Kuchyně na míru s dřevěnými dvířky a ostrůvkem" style="object-position:50% 62%" loading="lazy" /></span>
           <span class="card-body"><strong>Kuchyně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Linky, ostrůvky a úložné prostory navržené přesně podle vašeho půdorysu a způsobu vaření.</span></span>
         </button>
-        <button class="card span5 reveal" data-title="Ložnice a vestavěné skříně" data-gallery="loznice" data-img="assets/loznice.jpg">
+        <button class="card span5 reveal" data-title="Opravy a částečné rekonstrukce" data-gallery="opravy" data-img="assets/opravy-kuchyne-po.jpg" aria-label="Otevřít galerii: Opravy a částečné rekonstrukce – kuchyně před a po">
+          <span class="card-media"><span class="card-badge">Před / Po</span><img src="assets/opravy-kuchyne-po.jpg" alt="Kuchyně po částečné rekonstrukci s dřevěnými dvířky, tmavou pracovní deskou a vestavnou troubou" loading="lazy" /></span>
+          <span class="card-body"><strong>Opravy a částečné rekonstrukce <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Nemusíte měnit celou kuchyň – vyměním jen dvířka, panty nebo část linky a zbytek doplním. Ukázka před a po.</span></span>
+        </button>
+        <button class="card reveal" data-title="Ložnice a vestavěné skříně" data-gallery="loznice" data-img="assets/loznice.jpg">
           <span class="card-media"><img src="assets/loznice.jpg" alt="Vestavěná skříň v ložnici" loading="lazy" /></span>
           <span class="card-body"><strong>Ložnice a skříně <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Vestavěné skříně od podlahy po strop, které využijí každý centimetr stěny.</span></span>
         </button>
@@ -492,11 +577,11 @@
           <span class="card-media"><img src="assets/obyvak.jpg" alt="Obývací pokoj s policemi na míru" loading="lazy" /></span>
           <span class="card-body"><strong>Obývací pokoje <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Police, knihovny a nábytek, který obývacímu pokoji dá řád i charakter.</span></span>
         </button>
-        <button class="card span5 reveal" data-title="Koupelny" data-gallery="koupelna" data-img="assets/koupelna.jpg">
+        <button class="card reveal" data-title="Koupelny" data-gallery="koupelna" data-img="assets/koupelna.jpg">
           <span class="card-media"><img src="assets/koupelna.jpg" alt="Koupelnová skříňka ze dřeva" loading="lazy" /></span>
           <span class="card-body"><strong>Koupelny <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Skříňky pod umyvadlo a úložné sestavy do vlhkého prostředí koupelny.</span></span>
         </button>
-        <button class="card span7 reveal" data-title="Schodiště" data-gallery="schodiste" data-img="assets/schodiste.jpg">
+        <button class="card reveal" data-title="Schodiště" data-gallery="schodiste" data-img="assets/schodiste.jpg">
           <span class="card-media"><img src="assets/schodiste.jpg" alt="Dřevěné schodiště pohledem shora" loading="lazy" /></span>
           <span class="card-body"><strong>Schodiště <span class="arr" aria-hidden="true">→</span></strong><span class="desc">Dřevěná schodiště na míru – bezpečná, pohodlná a sladěná se zbytkem interiéru.</span></span>
         </button>
@@ -532,6 +617,79 @@
     </div>
   </section>
 
+  <!-- OPRAVY A ČÁSTEČNÉ REKONSTRUKCE -->
+  <section class="repairs" id="opravy">
+    <div class="wrap">
+      <div class="repairs-head reveal">
+        <h2>Opravy a <em>částečné rekonstrukce</em></h2>
+        <p><strong>Opravuji i stávající nábytek – nemusíte měnit celou kuchyň.</strong> Skříňky, které jsou v pořádku, mohou zůstat. Vyměním jen část linky, která dosloužila, a zbytek opravím nebo doplním tak, aby kuchyně zase působila jako jeden celek.</p>
+      </div>
+
+      <div class="compare reveal">
+        <figure>
+          <button type="button" class="photo-btn" data-title="Opravy a částečné rekonstrukce" data-gallery="opravy" data-index="0" aria-label="Zvětšit fotografii kuchyně před rekonstrukcí">
+            <span class="photo-badge">Před</span>
+            <img src="assets/opravy-kuchyne-pred.jpg" alt="Kuchyně před rekonstrukcí s červenými dvířky a původní linkou" loading="lazy" />
+          </button>
+          <figcaption><strong>Před rekonstrukcí</strong>Původní červená kuchyňská linka.</figcaption>
+        </figure>
+        <span class="compare-arrow" aria-hidden="true">→</span>
+        <figure>
+          <button type="button" class="photo-btn" data-title="Opravy a částečné rekonstrukce" data-gallery="opravy" data-index="1" aria-label="Zvětšit fotografii kuchyně po částečné rekonstrukci">
+            <span class="photo-badge after">Po</span>
+            <img src="assets/opravy-kuchyne-po.jpg" alt="Kuchyně po částečné rekonstrukci s dřevěnými dvířky, tmavou pracovní deskou a vestavnou troubou" loading="lazy" />
+          </button>
+          <figcaption><strong>Po částečné rekonstrukci</strong>Část skříněk zůstala původní, zbytek je nový a doplněný.</figcaption>
+        </figure>
+      </div>
+
+      <div class="repairs-bottom">
+        <div class="reveal">
+          <h3>Co umím opravit a doplnit</h3>
+          <div class="repair-list">
+            <div class="repair-item">
+              <h4>Jen část kuchyňské linky</h4>
+              <p>Vyměním poškozenou nebo nevyhovující část a navážu na to, co může zůstat.</p>
+            </div>
+            <div class="repair-item">
+              <h4>Dvířka a čela zásuvek</h4>
+              <p>Nová dvířka umí změnit vzhled celé kuchyně, i když korpusy skříněk zůstávají původní.</p>
+            </div>
+            <div class="repair-item">
+              <h4>Panty a kování</h4>
+              <p>Výměna a seřízení pantů, aby dvířka zase správně dovírala.</p>
+            </div>
+            <div class="repair-item">
+              <h4>Dodělání jednotlivých skříní</h4>
+              <p>Přidám skříň do stávající sestavy – třeba pro vestavnou troubu nebo na chybějící úložný prostor.</p>
+            </div>
+          </div>
+          <div class="repairs-cta">
+            <p>Stačí poslat fotku stávající linky a pár slov o tom, co vás na ní trápí. Ozvu se s návrhem, co má smysl opravit a co už vyměnit.</p>
+            <div class="actions">
+              <a class="btn btn-bronze" href="https://api.whatsapp.com/send?phone=420727887550" target="_blank" rel="noopener">Poslat fotku přes WhatsApp</a>
+              <a class="btn btn-outline-cream" href="tel:+420727887550">Zavolat</a>
+            </div>
+          </div>
+        </div>
+        <div class="repair-photos reveal">
+          <figure>
+            <button type="button" class="photo-btn" data-title="Opravy a částečné rekonstrukce" data-gallery="opravy" data-index="2" aria-label="Zvětšit detail kuchyně po rekonstrukci s vestavnou troubou">
+              <img src="assets/opravy-kuchyne-po-trouba.jpg" alt="Detail kuchyně po rekonstrukci s vestavnou troubou, mikrovlnkou a dřevěnými skříňkami" loading="lazy" />
+            </button>
+            <figcaption>Po rekonstrukci – vestavná trouba a mikrovlnka v sestavě skříní.</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="photo-btn" data-title="Opravy a částečné rekonstrukce" data-gallery="opravy" data-index="3" aria-label="Zvětšit čelní pohled na kuchyň po rekonstrukci">
+              <img src="assets/opravy-kuchyne-po-celni.jpg" alt="Čelní pohled na kuchyňskou linku po rekonstrukci s varnou deskou a dřezem" loading="lazy" />
+            </button>
+            <figcaption>Po rekonstrukci – čelní pohled na linku s varnou deskou a dřezem.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CO VYRÁBÍM -->
   <section class="services" id="sluzby">
     <div class="wrap services-grid">
@@ -548,6 +706,7 @@
         <div class="service-row"><span class="num">04</span><h3>Nábytek ze spárovky</h3><p>Stoly, lavice a další kusy z masivní spárovky s přiznanou kresbou dřeva.</p></div>
         <div class="service-row"><span class="num">05</span><h3>Pergoly a lavice</h3><p>Venkovní dřevěné konstrukce a sezení na zahradu i terasu.</p></div>
         <div class="service-row"><span class="num">06</span><h3>Dřevěné dekorace</h3><p>Menší kusy a doplňky podle vašeho přání – i jako dárek.</p></div>
+        <div class="service-row"><span class="num">07</span><h3>Opravy a částečné rekonstrukce</h3><p>Výměna jen části kuchyňské linky, dvířek a pantů, dodělání jednotlivých skříní. Co je v pořádku, může zůstat. <a href="#opravy">Ukázka před a po →</a></p></div>
       </div>
     </div>
   </section>
@@ -590,7 +749,7 @@
   <section class="contact" id="kontakt">
     <div class="wrap">
       <h2 class="reveal">Máte představu o nábytku na míru? <em>Pojďme ji probrat.</em></h2>
-      <p class="sub reveal">Zavolejte, napište e-mail, nebo pošlete zprávu přes WhatsApp. Rád s vámi proberu, co by u vás mohlo vzniknout.</p>
+      <p class="sub reveal">Zavolejte, napište e-mail, nebo pošlete zprávu přes WhatsApp. Rád s vámi proberu, co by u vás mohlo vzniknout – nebo co stačí opravit.</p>
       <div class="contact-grid">
         <div class="reveal">
           <div class="contact-item"><span class="k">Telefon</span><span class="v"><a href="tel:+420727887550">+420 727 887 550</a></span></div>
@@ -601,7 +760,7 @@
         <div class="poptavka reveal">
           <h3>Co poslat v první zprávě</h3>
           <ul>
-            <li>Co má vzniknout (kuchyně, skříň, schodiště…)</li>
+            <li>Co má vzniknout, nebo co je potřeba opravit</li>
             <li>Přibližné rozměry prostoru</li>
             <li>Fotku místa, kam má nábytek přijít</li>
             <li>Představu o materiálu a barvě, pokud ji máte</li>
@@ -632,7 +791,7 @@
       <a href="tel:+420727887550">+420 727 887 550</a> · <a href="mailto:truhlarstvi@vabako.cz">truhlarstvi@vabako.cz</a> · <a href="https://www.vabako.cz" target="_blank" rel="noopener">vabako.cz</a>
       <div class="note">© Truhlářství Václav Kozel · Zakázková výroba nábytku na míru</div>
     </div>
-    <div class="cats">Dětské pokoje · Kuchyně · Ložnice · Předsíně a botníky · Kanceláře · Tiny house · Schodiště · Recepce · Úschovny · Koupelny · Obývací pokoje · Sponzoring</div>
+    <div class="cats">Dětské pokoje · Kuchyně · Ložnice · Předsíně a botníky · Kanceláře · Tiny house · Schodiště · Recepce · Úschovny · Koupelny · Obývací pokoje · Sponzoring · Opravy a částečné rekonstrukce</div>
   </div>
 </footer>
 
@@ -894,6 +1053,12 @@
       { src: 'assets/galerie/img-7200.jpg', thumb: 'assets/galerie/img-7200-t.jpg', alt: 'Dřevěné dekorace – realizace 10' },
       { src: 'assets/galerie/img-7053.jpg', thumb: 'assets/galerie/img-7053-t.jpg', alt: 'Dřevěné dekorace – realizace 11' },
       { src: 'assets/galerie/img-7163.jpg', thumb: 'assets/galerie/img-7163-t.jpg', alt: 'Dřevěné dekorace – realizace 12' }
+    ],
+    'opravy': [
+      { src: 'assets/opravy-kuchyne-pred.jpg', alt: 'Kuchyně před rekonstrukcí' },
+      { src: 'assets/opravy-kuchyne-po.jpg', alt: 'Kuchyně po částečné rekonstrukci – celkový pohled' },
+      { src: 'assets/opravy-kuchyne-po-trouba.jpg', alt: 'Po rekonstrukci – vestavná trouba a mikrovlnka' },
+      { src: 'assets/opravy-kuchyne-po-celni.jpg', alt: 'Po rekonstrukci – čelní pohled na linku' }
     ]
   };
 
@@ -960,7 +1125,7 @@
       lbThumbs.appendChild(thumb);
     });
     lastFocus = card;
-    showPhoto(0);
+    showPhoto(parseInt(card.getAttribute('data-index') || '0', 10) || 0);
     lightbox.classList.add('open');
     lbClose.focus();
   }
