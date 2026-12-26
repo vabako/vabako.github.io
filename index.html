@@ -1220,5 +1220,62 @@
 })();
 </script>
 <!-- End Cloudflare Web Analytics -->
+<!-- Google Analytics 4 + cookie lišta (načte se až po souhlasu) -->
+<script>
+(function () {
+  var GA_ID = 'G-WKNZ8YFK2V';
+  var KEY = 'vabako-cookie-consent';
+  var excluded = false, choice = null;
+  try {
+    excluded = localStorage.getItem('vabako-no-analytics') === '1' ||
+      new URLSearchParams(window.location.search).get('vyloucit') === '1';
+    choice = localStorage.getItem(KEY);
+    if (new URLSearchParams(window.location.search).get('cookies') === '1') choice = null;
+  } catch (e) {}
+  if (excluded) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied',
+    ad_personalization: 'denied', analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+
+  function loadGA() {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
+  if (choice === 'granted') { loadGA(); return; }
+  if (choice === 'denied') return;
+
+  var bar = document.createElement('div');
+  bar.setAttribute('role', 'dialog');
+  bar.setAttribute('aria-label', 'Souhlas s cookies');
+  bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:10000;max-width:640px;margin:0 auto;padding:18px 20px;border-radius:14px;background:#2b1d12;color:#fff;font:400 15px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+  bar.innerHTML =
+    '<p style="margin:0 0 14px">Tento web používá cookies pro měření návštěvnosti (Google Analytics), abychom věděli, odkud návštěvníci přicházejí a co si prohlížejí. Cookies použijeme jen s vaším souhlasem.</p>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+    '<button type="button" data-consent="granted" style="flex:1;min-width:140px;padding:12px 18px;border:0;border-radius:10px;background:#b07d4f;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer">Přijmout</button>' +
+    '<button type="button" data-consent="denied" style="flex:1;min-width:140px;padding:12px 18px;border:0;border-radius:10px;background:#b07d4f;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer">Odmítnout</button>' +
+    '</div>';
+  document.body.appendChild(bar);
+  bar.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-consent');
+    if (!v) return;
+    try { localStorage.setItem(KEY, v); } catch (err) {}
+    bar.remove();
+    if (v === 'granted') loadGA();
+  });
+})();
+</script>
+<!-- End Google Analytics 4 -->
 </body>
 </html>
